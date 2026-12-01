@@ -4,60 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ABAKAR ADOUM KELLE — Portfolio BTS SIO SISR</title>
+  <meta name="description" content="Portfolio d'Abakar Adoum Kelle, étudiant en BTS SIO option SISR à MyDigitalSchool Angers — réseaux, systèmes, virtualisation et sécurité. Recherche une alternance.">
 
-  <!-- ============================================================
-       POLICES GOOGLE FONTS
-       - Syne       : police d'affichage pour les titres (bold/800)
-       - DM Sans    : police de corps de texte (300/400/500)
-  ============================================================ -->
+  <!-- Polices : Syne (titres) + DM Sans (texte) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 
   <style>
-
     /* ============================================================
-       1. RESET & VARIABLES CSS GLOBALES
-       Supprime les marges/paddings par défaut du navigateur et
-       définit toutes les couleurs, polices et ombres du projet
-       sous forme de variables réutilisables partout dans le CSS.
+       1. RESET & VARIABLES
     ============================================================ */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box; /* inclut border et padding dans la taille */
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      /* --- Palette principale (5 couleurs d'accent) --- */
-      --c1: #6C3BFF; /* violet  — couleur principale */
-      --c2: #FF5C7A; /* rose/rouge — couleur secondaire */
-      --c3: #00D4AA; /* vert/cyan — statut actif, succès */
-      --c4: #FF9A3C; /* orange — mise en avant (ex : PingCastle) */
-      --c5: #C840E9; /* violet clair — accent secondaire */
+      --c1: #3B82F6;  /* bleu principal */
+      --c2: #0EA5E9;  /* bleu ciel */
+      --c3: #38BDF8;  /* cyan — labels de section, frise */
+      --c4: #60A5FA;  /* bleu clair */
+      --c5: #2563EB;  /* bleu marine */
+      --ok:   #34D399; /* vert — disponible, validé */
+      --warn: #FBBF24; /* orange — en cours */
 
-      /* --- Fonds de page et surfaces --- */
-      --bg:       #080810; /* fond principal très sombre */
-      --surface:  #0F0F1C; /* surface légèrement plus claire (sections alternées) */
-      --surface2: #171726; /* surface encore plus claire (cartes intérieures) */
-      --surface3: #1E1E30; /* non utilisé, réservé pour futur usage */
+      --bg:       #0B1220;
+      --surface:  #0F1A2E;
+      --surface2: #13213B;
 
-      /* --- Couleurs de texte --- */
-      --text:   #F0EEF8; /* texte principal (presque blanc) */
-      --muted:  #7A779A; /* texte secondaire/atténué */
-      --muted2: #4A4870; /* texte très atténué (footer, labels discrets) */
+      --text:   #E8EEF8;
+      --muted:  #9AAAC4;
+      --muted2: #64748B;
 
-      /* --- Polices --- */
-      --fh: 'Syne', sans-serif;    /* font heading : titres */
-      --fb: 'DM Sans', sans-serif; /* font body : texte courant */
-
-      /* --- Lueurs pour les ombres colorées (non utilisées directement ici) --- */
-      --glow1: rgba(108,59,255,0.35);
-      --glow2: rgba(255,92,122,0.25);
-      --glow3: rgba(0,212,170,0.2);
+      --fh: 'Syne', sans-serif;
+      --fb: 'DM Sans', sans-serif;
     }
 
-    /* Défilement fluide au clic sur les ancres de navigation */
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
     body {
       background: var(--bg);
@@ -65,1826 +46,1190 @@
       font-family: var(--fb);
       font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden; /* empêche le défilement horizontal */
-      cursor: none;        /* masque le curseur natif → remplacé par le curseur custom JS */
+      overflow-x: hidden;
     }
 
+    a { color: inherit; }
 
     /* ============================================================
        2. CURSEUR PERSONNALISÉ
-       Deux éléments superposés :
-       - #cursor      : point central coloré (suit la souris instantanément)
-       - #cursor-ring : anneau extérieur (suit avec un léger retard via JS)
-       Le JS gère le positionnement et les changements au survol.
+       Activé uniquement sur les écrans avec souris (classe
+       .custom-cursor posée par JS). Sur mobile/tactile, le
+       curseur natif est conservé.
     ============================================================ */
+    #cursor, #cursor-ring { display: none; }
+
+    .custom-cursor, .custom-cursor * { cursor: none !important; }
+    .custom-cursor #cursor,
+    .custom-cursor #cursor-ring { display: block; }
+
     #cursor {
-      position: fixed;
-      width: 12px;
-      height: 12px;
-      background: var(--c1);
-      border-radius: 50%;
-      pointer-events: none;      /* ne bloque pas les clics */
-      z-index: 9999;
-      transform: translate(-50%, -50%); /* centré sur la position de la souris */
-      transition: width .2s, height .2s, background .2s, opacity .2s;
-      mix-blend-mode: screen;    /* se mélange visuellement avec ce qu'il y a dessous */
-    }
-
-    #cursor-ring {
-      position: fixed;
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(108,59,255,0.5);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
+      position: fixed; width: 12px; height: 12px;
+      background: var(--c1); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
       transform: translate(-50%, -50%);
-      transition: all .12s ease-out; /* légère inertie pour le suivi */
+      transition: width .2s, height .2s, background .2s;
+      
     }
-
-    body:hover #cursor { opacity: 1; }
-
+    #cursor-ring {
+      position: fixed; width: 36px; height: 36px;
+      border: 1px solid rgba(29,78,216,.5); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, border-color .2s;
+    }
+    .cursor-hover #cursor      { width: 20px; height: 20px; background: var(--c2); }
+    .cursor-hover #cursor-ring { width: 50px; height: 50px; border-color: rgba(14,165,233,.5); }
 
     /* ============================================================
-       3. TEXTURE GRAIN (NOISE OVERLAY)
-       Un SVG inline encodé en base64 qui génère un grain subtil
-       sur toute la page, positionné en position fixed pour couvrir
-       même lors du scroll. Ajoute de la profondeur visuelle.
+       3. GRAIN + SCROLLBAR
     ============================================================ */
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
+      content: ''; position: fixed; inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9997;
-      opacity: 0.4;
+      pointer-events: none; z-index: 9997; opacity: .4;
     }
-
-
-    /* ============================================================
-       4. BARRE DE DÉFILEMENT CUSTOM
-       Remplace la scrollbar par défaut par une version fine et
-       colorée, cohérente avec la palette du portfolio.
-    ============================================================ */
-    ::-webkit-scrollbar        { width: 4px; }
-    ::-webkit-scrollbar-track  { background: var(--bg); }
-    ::-webkit-scrollbar-thumb  { background: var(--c1); border-radius: 2px; }
-
+    ::-webkit-scrollbar       { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--c1); border-radius: 2px; }
 
     /* ============================================================
-       5. BARRE DE NAVIGATION (NAV)
-       Fixée en haut de page, semi-transparente avec flou de fond
-       (backdrop-filter). Rétrécit légèrement au scroll grâce à
-       la classe `.scrolled` ajoutée par JS.
+       4. NAVIGATION
     ============================================================ */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
       padding: 1rem 3rem;
-      background: rgba(8,8,16,0.75);       /* fond semi-transparent */
-      backdrop-filter: blur(20px);          /* flou de fond (glassmorphism) */
-      -webkit-backdrop-filter: blur(20px);  /* préfixe Safari */
-      border-bottom: 1px solid rgba(108,59,255,0.12);
-      transition: padding .3s;             /* transition douce au scroll */
+      background: rgba(11,18,32,.82);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(29,78,216,.12);
+      transition: padding .3s;
     }
-
-    /* Réduit le padding quand l'utilisateur fait défiler la page */
     nav.scrolled { padding: .7rem 3rem; }
 
-    /* Logo AAK — dégradé de texte violet → rose */
+    .nav-left { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      object-fit: cover; object-position: center;
+      border: 2px solid rgba(29,78,216,.45);
+    }
     .nav-logo {
-      font-family: var(--fh);
-      font-weight: 800;
-      font-size: 1rem;
+      font-family: var(--fh); font-weight: 800; font-size: 1rem;
       background: linear-gradient(90deg, var(--c1), var(--c2));
-      -webkit-background-clip: text;
+      -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: .02em;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .78rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      transition: color .25s;
-      position: relative;
+      color: var(--muted); text-decoration: none;
+      font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+      transition: color .25s; position: relative;
     }
-
-    /* Soulignement animé : pseudo-élément qui se déploie au survol */
     .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -3px; left: 0; right: 0;
-      height: 1px;
-      background: var(--c1);
-      transform: scaleX(0);        /* masqué par défaut */
-      transform-origin: left;
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+      background: var(--c1); transform: scaleX(0); transform-origin: left;
       transition: transform .25s;
     }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { transform: scaleX(1); } /* révèle le soulignement */
-
-    /* Bouton "Me contacter" dans la nav */
     .nav-contact-btn {
-      padding: .45rem 1.1rem;
-      border-radius: 6px;
+      padding: .45rem 1.1rem; border-radius: 6px;
       background: linear-gradient(135deg, var(--c1), var(--c5));
-      color: #fff;
-      border: none;
-      cursor: none;
-      font-family: var(--fb);
-      font-size: .78rem;
-      font-weight: 500;
+      color: #fff; text-decoration: none;
+      font-size: .78rem; font-weight: 500; white-space: nowrap;
       transition: opacity .2s, transform .15s;
     }
     .nav-contact-btn:hover { opacity: .85; transform: translateY(-1px); }
 
+    /* Bouton menu mobile (burger) */
+    .nav-toggle {
+      display: none; background: none; border: none; color: var(--text);
+      font-size: 1.4rem; line-height: 1; padding: .2rem .4rem;
+    }
 
     /* ============================================================
-       6. SECTION HERO (PAGE D'ACCUEIL)
-       Occupe 100% de la hauteur de l'écran. Contient plusieurs
-       couches visuelles superposées : orbes, grille, particules,
-       puis le contenu (texte + carte flottante).
+       5. HERO
     ============================================================ */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 3rem 4rem; /* 8rem en haut pour laisser place à la nav fixe */
-      position: relative;
-      overflow: hidden;
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 8rem 3rem 4rem; position: relative; overflow: hidden;
     }
-
-    /* -----------------------------------------------------------
-       ORBES LUMINEUX — 3 cercles flous colorés en arrière-plan
-       Chacun a une taille, position et délai d'animation différents
-       pour créer un effet de profondeur organique.
-    ----------------------------------------------------------- */
     .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);       /* flou intense = lumière douce */
-      pointer-events: none;
-      animation: orbFloat 8s ease-in-out infinite;
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      pointer-events: none; animation: orbFloat 8s ease-in-out infinite;
     }
-
-    .orb-1 {
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(108,59,255,.22) 0%, transparent 70%);
-      top: -150px; right: -100px; /* dépasse en haut à droite */
-      animation-delay: 0s;
-    }
-    .orb-2 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(255,92,122,.15) 0%, transparent 70%);
-      bottom: -100px; left: 5%;  /* dépasse en bas à gauche */
-      animation-delay: -3s;      /* démarre à -3s pour désynchroniser */
-    }
-    .orb-3 {
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(0,212,170,.12) 0%, transparent 70%);
-      top: 30%; left: 40%;       /* au centre de la page */
-      animation-delay: -6s;
-    }
-
-    /* Flottement des orbes : léger déplacement + variation de taille */
+    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(29,78,216,.22) 0%, transparent 70%); top: -150px; right: -100px; }
+    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(14,165,233,.15) 0%, transparent 70%); bottom: -100px; left: 5%; animation-delay: -3s; }
+    .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(8,145,178,.12) 0%, transparent 70%); top: 30%; left: 40%; animation-delay: -6s; }
     @keyframes orbFloat {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33%       { transform: translate(30px, -20px) scale(1.05); }
-      66%       { transform: translate(-20px, 15px) scale(.97); }
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(30px,-20px) scale(1.05); }
+      66%      { transform: translate(-20px,15px) scale(.97); }
     }
 
-    /* -----------------------------------------------------------
-       GRILLE DE FOND
-       Lignes violet très transparentes formant un quadrillage.
-       Le mask-image crée un fondu en ellipse au centre.
-    ----------------------------------------------------------- */
     .hero-grid {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(108,59,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(108,59,255,.04) 1px, transparent 1px);
+        linear-gradient(rgba(29,78,216,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,78,216,.04) 1px, transparent 1px);
       background-size: 50px 50px;
-      /* fondu radial : visible au centre, transparent sur les bords */
       mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
     }
 
-    /* -----------------------------------------------------------
-       PARTICULES FLOTTANTES
-       Petits points colorés qui montent lentement (gérés par JS).
-       Le CSS définit l'animation de dérive vers le haut.
-    ----------------------------------------------------------- */
     .particle {
-      position: absolute;
-      width: 2px; height: 2px;
-      background: var(--c1);
-      border-radius: 50%;
-      animation: particleDrift linear infinite;
-      opacity: 0; /* invisible par défaut, l'animation gère l'apparition */
+      position: absolute; width: 2px; height: 2px; border-radius: 50%;
+      animation: particleDrift linear infinite; opacity: 0;
     }
-
     @keyframes particleDrift {
-      0%   { transform: translateY(0) translateX(0);    opacity: 0; }
-      10%  { opacity: .6; }                              /* apparition progressive */
-      90%  { opacity: .3; }                              /* disparition progressive */
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: .6; }
+      90%  { opacity: .3; }
       100% { transform: translateY(-120vh) translateX(40px); opacity: 0; }
     }
 
-    /* Contenu héro (titre + description + boutons) */
-    .hero-content {
-      position: relative;
-      z-index: 2;      /* au-dessus des orbes et de la grille */
-      max-width: 700px;
+    .hero-inner {
+      position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 250px; gap: 3rem; align-items: center;
+    }
+    .hero-content { max-width: 680px; }
+
+    /* Photo de profil */
+    .hero-photo-wrap {
+      position: relative; width: 140px; height: 140px; margin-bottom: 1.6rem;
+      animation: fadeInUp .9s ease .05s both;
+    }
+    .hero-photo-wrap::before {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3), var(--c1));
+      background-size: 300% 300%; animation: gradientSpin 4s linear infinite;
+    }
+    @keyframes gradientSpin {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    .hero-photo {
+      position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; object-position: center;
+      border: 3px solid var(--bg); display: block;
+    }
+    .hero-photo-badge {
+      position: absolute; bottom: 6px; right: 0; z-index: 2;
+      background: linear-gradient(135deg, var(--c1), var(--c5));
+      border: 2px solid var(--bg); border-radius: 100px;
+      padding: 3px 10px; font-size: .62rem; font-weight: 700; color: #fff; letter-spacing: .06em;
     }
 
-    /* Badge "BTS SIO — Option SISR" avec bordure arrondie */
     .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(108,59,255,.12);
-      border: 1px solid rgba(108,59,255,.3);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: .75rem;
-      color: #A98BFF;
-      margin-bottom: 2rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      animation: fadeInDown .8s ease both; /* entrée depuis le haut */
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(8,145,178,.08); border: 1px solid rgba(8,145,178,.3);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: .75rem; color: var(--ok);
+      margin-bottom: 1.6rem; letter-spacing: .06em; text-transform: uppercase;
+      animation: fadeInDown .8s ease both;
     }
-
-    /* Petit point vert clignotant "disponible" */
     .status-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--c3);
-      box-shadow: 0 0 0 0 rgba(0,212,170,.4);
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex-shrink: 0;
       animation: statusPulse 2s infinite;
     }
-
-    /* Effet de pulsation en anneau expansif */
     @keyframes statusPulse {
-      0%   { box-shadow: 0 0 0 0 rgba(0,212,170,.4); }
-      70%  { box-shadow: 0 0 0 8px rgba(0,212,170,0); }
-      100% { box-shadow: 0 0 0 0 rgba(0,212,170,0); }
+      0%   { box-shadow: 0 0 0 0 rgba(8,145,178,.4); }
+      70%  { box-shadow: 0 0 0 8px rgba(8,145,178,0); }
+      100% { box-shadow: 0 0 0 0 rgba(8,145,178,0); }
     }
 
-    /* Titre principal h1 — taille responsive avec clamp() */
     h1.hero-name {
-      font-family: var(--fh);
-      font-weight: 800;
-      font-size: clamp(2.8rem, 6.5vw, 5.5rem); /* min / préféré / max */
-      line-height: 1.0;
-      margin-bottom: 1.4rem;
-      animation: fadeInUp .9s ease .1s both; /* entrée depuis le bas, délai 0.1s */
+      font-family: var(--fh); font-weight: 800;
+      font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.0;
+      margin-bottom: 1.4rem; animation: fadeInUp .9s ease .1s both;
     }
-
-    .line1 { display: block; color: var(--text); } /* "ABAKAR" en blanc */
-
-    /* "ADOUM KELLÉ" en dégradé multicolore avec lueur */
+    .line1 { display: block; color: var(--text); }
     .line2 {
-      display: block;
+      display: block; min-height: 1em;
       background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 45%, var(--c4) 100%);
-      -webkit-background-clip: text;
+      -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 40px rgba(108,59,255,.4));
+      filter: drop-shadow(0 0 40px rgba(59,130,246,.35));
     }
 
-    /* Description sous le titre */
     .hero-desc {
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 540px;
-      margin-bottom: 2.5rem;
-      animation: fadeInUp .9s ease .25s both; /* délai légèrement plus long */
+      font-size: 1.05rem; color: var(--muted); line-height: 1.8;
+      max-width: 560px; margin-bottom: 2.2rem;
+      animation: fadeInUp .9s ease .25s both;
     }
     .hero-desc strong { color: var(--text); font-weight: 500; }
 
-    /* Conteneur des deux boutons CTA */
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      animation: fadeInUp .9s ease .4s both;
-    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeInUp .9s ease .4s both; }
 
-    /* Bouton principal avec effet shimmer (reflet lumineux au survol) */
+    .btn-primary, .btn-sec {
+      display: inline-block; padding: .8rem 2rem; border-radius: 8px;
+      font-family: var(--fb); font-size: .9rem; font-weight: 500; text-decoration: none;
+    }
     .btn-primary {
-      padding: .8rem 2rem;
-      border-radius: 8px;
-      border: none;
-      cursor: none;
-      background: linear-gradient(135deg, var(--c1), var(--c2));
-      color: #fff;
-      font-family: var(--fb);
-      font-size: .9rem;
-      font-weight: 500;
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff;
+      position: relative; overflow: hidden;
       transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 4px 24px rgba(108,59,255,.3);
+      box-shadow: 0 4px 24px rgba(29,78,216,.3);
     }
-
-    /* Pseudo-élément pour le reflet lumineux (shimmer) */
     .btn-primary::before {
-      content: '';
-      position: absolute;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,.1) 50%, transparent 70%);
-      transform: translateX(-100%); /* caché à gauche par défaut */
-      transition: transform .5s;
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
+      transform: translateX(-100%); transition: transform .5s;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,59,255,.45); }
-    .btn-primary:hover::before { transform: translateX(100%); } /* glisse vers la droite */
-
-    /* Bouton secondaire — contour transparent */
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(29,78,216,.45); }
+    .btn-primary:hover::before { transform: translateX(100%); }
     .btn-sec {
-      padding: .8rem 2rem;
-      border-radius: 8px;
-      cursor: none;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.12);
-      color: var(--text);
-      font-family: var(--fb);
-      font-size: .9rem;
+      background: transparent; border: 1px solid rgba(255,255,255,.12); color: var(--text);
       transition: border-color .25s, background .25s, transform .2s;
     }
-    .btn-sec:hover {
-      border-color: rgba(255,255,255,.3);
-      background: rgba(255,255,255,.05);
-      transform: translateY(-2px);
-    }
+    .btn-sec:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.05); transform: translateY(-2px); }
 
-    /* -----------------------------------------------------------
-       CARTE FLOTTANTE (hero-card)
-       Affichée à droite sur desktop. Contient les barres de
-       compétences clés. Disparaît sur mobile (media query).
-    ----------------------------------------------------------- */
+    /* Carte flottante compétences clés */
     .hero-card {
-      position: absolute;
-      right: 4rem;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(23,23,38,.9);
-      border: 1px solid rgba(108,59,255,.2);
-      border-radius: 18px;
-      padding: 1.6rem;
-      width: 230px;
-      z-index: 2;
+      background: rgba(19,33,59,.92); border: 1px solid rgba(59,130,246,.25);
+      border-radius: 18px; padding: 1.6rem; position: relative;
       backdrop-filter: blur(20px);
-      box-shadow: 0 24px 80px rgba(0,0,0,.5), 0 0 40px rgba(108,59,255,.1);
-      animation: fadeInRight 1s ease .5s both; /* entrée depuis la droite */
+      box-shadow: 0 24px 80px rgba(0,0,0,.35), 0 0 40px rgba(29,78,216,.1);
+      animation: fadeInRight 1s ease .5s both;
     }
-
-    /* Dégradé subtil interne pour la profondeur */
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(108,59,255,.05), rgba(255,92,122,.03));
-      pointer-events: none;
-    }
-
-    /* Label "Compétences clés" en haut de la carte */
     .fc-title { font-size: .68rem; color: var(--muted2); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.1rem; }
-
-    /* Ligne stat : label à gauche, pourcentage à droite */
     .stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: .55rem; }
     .sl { font-size: .8rem; color: var(--muted); }
     .sv { font-family: var(--fh); font-size: .9rem; font-weight: 700; }
-
-    /* Barre de compétence dans la hero-card */
-    .skbar {
-      height: 3px;
-      border-radius: 100px;
-      background: rgba(255,255,255,.06); /* fond gris de la barre */
-      margin-bottom: .9rem;
-      overflow: hidden;
+    .skbar { height: 3px; border-radius: 100px; background: rgba(255,255,255,.06); margin-bottom: .9rem; overflow: hidden; }
+    .skbar:last-child { margin-bottom: 0; }
+    .skfill, .sk-prog {
+      height: 100%; border-radius: 100px;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 1.2s cubic-bezier(.16,1,.3,1);
     }
-
-    /* Remplissage de la barre — animé via JS (classe .animated) */
-    .skfill {
-      height: 100%;
-      border-radius: 100px;
-      transform: scaleX(0);             /* départ : invisible */
-      transform-origin: left;
-      transition: transform 1.2s cubic-bezier(.16,1,.3,1); /* ressort */
-    }
-    .skfill.animated { transform: scaleX(1); } /* déclenchement par JS */
-
+    .skfill.animated, .sk-prog.animated { transform: scaleX(1); }
 
     /* ============================================================
-       7. STYLES COMMUNS AUX SECTIONS
-       Chaque section partage ces styles de base pour l'espacement,
-       les labels, les titres et l'animation de révélation au scroll.
+       6. STYLES COMMUNS AUX SECTIONS
     ============================================================ */
     section { padding: 5rem 3rem; position: relative; }
-
-    /* Conteneur centré avec largeur maximale */
     .section-inner { max-width: 1100px; margin: 0 auto; }
 
-    /* Petit label en haut des sections (ex: "Qui suis-je") */
+    .alt { background: var(--surface); }
+    .alt::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line, var(--c1)), transparent);
+    }
+
     .s-label {
-      font-size: .72rem;
-      color: var(--c3);
-      text-transform: uppercase;
-      letter-spacing: .14em;
-      margin-bottom: .5rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: .72rem; color: var(--c3); text-transform: uppercase; letter-spacing: .14em;
+      margin-bottom: .5rem; display: flex; align-items: center; gap: 8px;
     }
-    /* Trait horizontal avant le label */
-    .s-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--c3); }
-
-    /* Titre de section */
+    .s-label::before { content: ''; width: 20px; height: 1px; background: var(--c3); }
     .s-title {
-      font-family: var(--fh);
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      font-weight: 800;
+      font-family: var(--fh); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800;
       margin-bottom: 2.5rem;
-      position: relative;
     }
 
-    /* -----------------------------------------------------------
-       ANIMATION DE RÉVÉLATION AU SCROLL
-       Les éléments avec .reveal démarrent invisibles et décalés.
-       IntersectionObserver (JS) ajoute .visible quand ils entrent
-       dans le viewport.
-    ----------------------------------------------------------- */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px); /* légèrement en dessous */
-      transition: opacity .7s ease, transform .7s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
 
-    /* Délais échelonnés pour les animations en cascade */
-    .reveal-delay-1 { transition-delay: .1s; }
-    .reveal-delay-2 { transition-delay: .2s; }
-    .reveal-delay-3 { transition-delay: .3s; }
-    .reveal-delay-4 { transition-delay: .4s; }
+    .tag {
+      display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: .74rem;
+      background: rgba(29,78,216,.1); border: 1px solid rgba(29,78,216,.22); color: #93C5FD;
+      transition: background .2s, border-color .2s;
+    }
+    .tag:hover { background: rgba(29,78,216,.2); border-color: rgba(29,78,216,.4); }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
 
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 100px; padding: 4px 12px; font-size: .7rem; white-space: nowrap;
+    }
+    .badge-ongoing { background: rgba(251,191,36,.1);   color: var(--warn); border: 1px solid rgba(96,165,250,.25); }
+    .badge-done    { background: rgba(52,211,153,.1);  color: var(--ok); border: 1px solid rgba(8,145,178,.25); }
+
+    .card-top { position: relative; overflow: hidden; }
+    .card-top::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad, linear-gradient(90deg, var(--c1), var(--c2)));
+    }
 
     /* ============================================================
-       8. SECTION "À PROPOS"
-       Fond alterné (--surface). Trait lumineux en haut de section.
-       Grille 2 colonnes : texte + stats chiffrées.
+       7. À PROPOS
     ============================================================ */
-    .about-section { background: var(--surface); }
-
-    /* Trait dégradé en haut de la section */
-    .about-section::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--c1), transparent);
-    }
-
-    /* Grille 2 colonnes : texte (plus large) | stats */
-    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
-
+    .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
     .about-text { color: var(--muted); line-height: 1.85; font-size: .95rem; }
     .about-text strong { color: var(--text); font-weight: 500; }
     .about-text p + p { margin-top: 1rem; }
+    .about-text .tags { margin-top: 1.4rem; }
 
-    /* Tags compétences (badges arrondis) */
-    .about-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
-    .tag {
-      padding: 5px 13px;
-      border-radius: 100px;
-      font-size: .76rem;
-      background: rgba(108,59,255,.1);
-      border: 1px solid rgba(108,59,255,.22);
-      color: #A98BFF;
-      transition: background .2s, border-color .2s;
-    }
-    .tag:hover { background: rgba(108,59,255,.2); border-color: rgba(108,59,255,.4); }
+    .langs { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.4rem; font-size: .82rem; }
+    .langs span { color: var(--muted); }
+    .langs b { color: var(--text); font-weight: 500; }
 
-    /* Grille 2x2 de stats chiffrées */
     .stats-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
     .sm {
-      background: var(--surface2);
-      border-radius: 14px;
-      padding: 1.2rem;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,.05);
-      position: relative;
-      overflow: hidden;
+      background: var(--surface2); border-radius: 14px; padding: 1.2rem; text-align: center;
+      border: 1px solid rgba(255,255,255,.05); position: relative; overflow: hidden;
       transition: transform .3s, border-color .3s;
     }
-    .sm:hover { transform: translateY(-3px); }
-
-    /* Trait coloré en bas de chaque stat — couleur différente par enfant */
-    .sm::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
-    .sm:nth-child(1)::before { background: linear-gradient(90deg, var(--c1), var(--c2)); }
-    .sm:nth-child(2)::before { background: linear-gradient(90deg, var(--c2), var(--c4)); }
-    .sm:nth-child(3)::before { background: linear-gradient(90deg, var(--c3), var(--c1)); }
-    .sm:nth-child(4)::before { background: linear-gradient(90deg, var(--c4), var(--c5)); }
-    .sm:hover { border-color: rgba(255,255,255,.12); }
-
-    /* Chiffre principal de la stat, en dégradé de texte */
+    .sm:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.12); }
+    .sm::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--g); }
     .sm-val {
-      font-family: var(--fh);
-      font-size: 2rem;
-      font-weight: 800;
-      -webkit-background-clip: text;
+      font-family: var(--fh); font-size: 2rem; font-weight: 800;
+      background: var(--g); -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .sm-label { font-size: .74rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
-
     /* ============================================================
-       9. SECTION COMPÉTENCES
-       Grille auto-responsive de cartes. Chaque carte dispose d'un
-       trait coloré en haut qui s'étend au survol, et d'une barre
-       de progression animée au scroll.
+       8. COMPÉTENCES
     ============================================================ */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
-
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
     .sk {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,.05);
-      border-radius: 14px;
-      padding: 1.3rem;
-      position: relative;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid rgba(255,255,255,.05); border-radius: 14px;
+      padding: 1.3rem; position: relative; overflow: hidden;
       transition: border-color .3s, transform .3s, box-shadow .3s;
-      cursor: default;
     }
-
-    /* Trait coloré en haut de la carte — masqué par défaut */
     .sk::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .4s ease;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--g); transform: scaleX(0); transform-origin: left; transition: transform .4s ease;
     }
-    .sk:hover::before { transform: scaleX(1); } /* révèle le trait au survol */
-    .sk:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
-
-    /* Couleur du trait et de la bordure survol — unique par carte */
-    .sk:nth-child(1)::before { background: linear-gradient(90deg,var(--c1),var(--c2)); }
-    .sk:nth-child(2)::before { background: linear-gradient(90deg,var(--c2),var(--c4)); }
-    .sk:nth-child(3)::before { background: linear-gradient(90deg,var(--c3),var(--c1)); }
-    .sk:nth-child(4)::before { background: linear-gradient(90deg,var(--c4),var(--c5)); }
-    .sk:nth-child(5)::before { background: linear-gradient(90deg,var(--c1),var(--c3)); }
-    .sk:nth-child(6)::before { background: linear-gradient(90deg,var(--c5),var(--c2)); }
-
-    .sk:nth-child(1):hover { border-color: rgba(108,59,255,.35); }
-    .sk:nth-child(2):hover { border-color: rgba(255,92,122,.35); }
-    .sk:nth-child(3):hover { border-color: rgba(0,212,170,.35); }
-    .sk:nth-child(4):hover { border-color: rgba(255,154,60,.35); }
-    .sk:nth-child(5):hover { border-color: rgba(108,59,255,.35); }
-    .sk:nth-child(6):hover { border-color: rgba(200,64,233,.35); }
-
-    .sk-icon { font-size: 1.6rem; margin-bottom: .6rem; }
-    .sk-name { font-family: var(--fh); font-size: .88rem; font-weight: 700; margin-bottom: .35rem; }
-    .sk-desc { font-size: .76rem; color: var(--muted); line-height: 1.5; }
-
-    /* Barre de compétence (même logique que .skbar/.skfill dans le hero) */
-    .sk-bar { height: 3px; border-radius: 100px; background: rgba(255,255,255,.06); margin-top: .9rem; overflow: hidden; }
-    .sk-prog {
-      height: 100%; border-radius: 100px;
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 1.3s cubic-bezier(.16,1,.3,1);
-    }
-    .sk-prog.animated { transform: scaleX(1); } /* déclenché par IntersectionObserver */
-
+    .sk:hover::before { transform: scaleX(1); }
+    .sk:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.35); border-color: rgba(255,255,255,.12); }
+    .sk-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .5rem; }
+    .sk-icon { font-size: 1.4rem; }
+    .sk-name { font-family: var(--fh); font-size: .92rem; font-weight: 700; }
+    .sk-desc { font-size: .8rem; color: var(--muted); line-height: 1.55; margin-bottom: .8rem; }
+    .sk .tags .tag { font-size: .68rem; padding: 2px 9px; }
+    .sk-bar { height: 3px; border-radius: 100px; background: rgba(255,255,255,.06); margin-top: 1rem; overflow: hidden; }
+    .sk-prog { background: var(--g); }
 
     /* ============================================================
-       10. SECTION STAGE
-       Fond alterné --surface. Carte principale avec trait coloré
-       en haut, missions en grille 2 colonnes + bloc sécurité.
+       9. PARCOURS (expérience + formation en timeline)
     ============================================================ */
-    .stage-section { background: var(--surface); }
-    .stage-section::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--c3), transparent);
+    .timeline-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .col-title {
+      font-family: var(--fh); font-size: 1rem; font-weight: 700; margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: .6rem;
     }
-
-    .stage-card {
-      background: var(--surface2);
-      border: 1px solid rgba(0,212,170,.15);
-      border-radius: 20px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
+    .timeline { position: relative; padding-left: 1.6rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px;
+      background: linear-gradient(180deg, var(--c3), var(--c1), transparent);
     }
-    /* Trait 3 couleurs en haut de la carte stage */
-    .stage-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--c3), var(--c1), var(--c2));
+    .tl-item { position: relative; margin-bottom: 1.4rem; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-item::before {
+      content: ''; position: absolute; left: calc(-1.6rem + 1px); top: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--dot, var(--c1));
     }
-
-    /* En-tête : nom entreprise + badge */
-    .stage-header {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
+    .tl-card {
+      background: var(--surface2); border: 1px solid rgba(0,0,0,.3); box-shadow: 0 1px 3px rgba(255,255,255,.04);
+      border-radius: 14px; padding: 1.2rem 1.3rem;
+      transition: border-color .25s, transform .25s;
     }
-    .stage-co {
-      font-family: var(--fh); font-size: 1.5rem; font-weight: 800;
-      background: linear-gradient(135deg, var(--c3), var(--c1));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .stage-role { font-size: .88rem; color: var(--muted); margin-top: .3rem; }
-
-    /* Badge vert "Stage validé" */
-    .stage-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(0,212,170,.1); border: 1px solid rgba(0,212,170,.25);
-      border-radius: 100px; padding: 6px 16px;
-      font-size: .75rem; color: var(--c3); white-space: nowrap;
-    }
-
-    /* Bloc des missions avec séparateur label */
-    .missions-block { margin-bottom: 2rem; }
-    .missions-label {
-      font-size: .74rem; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .1em;
-      margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 8px;
-    }
-    /* Trait extensible après le label missions */
-    .missions-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.06); }
-
-    /* Grille 2 colonnes pour les items de mission */
-    .missions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-
-    /* Chaque item de mission */
-    .mission-item {
-      display: flex; align-items: flex-start; gap: .7rem;
-      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.05);
-      border-radius: 10px; padding: .85rem;
-      transition: border-color .2s, background .2s, transform .2s;
-    }
-    /* Glissement vers la droite au survol */
-    .mission-item:hover {
-      border-color: rgba(0,212,170,.2);
-      background: rgba(0,212,170,.04);
-      transform: translateX(3px);
-    }
-
-    .m-icon { font-size: .95rem; flex-shrink: 0; margin-top: 1px; }
-    .m-text { font-size: .82rem; color: var(--muted); line-height: 1.5; }
-    .m-text strong { color: var(--text); display: block; font-size: .84rem; margin-bottom: 2px; font-weight: 500; }
-
-    /* Bloc tâches sécurité (en dessous des missions, séparé par un trait) */
-    .secu-block { border-top: 1px solid rgba(255,255,255,.06); padding-top: 1.5rem; }
-
-    .secu-item {
-      display: flex; align-items: flex-start; gap: .7rem;
-      background: rgba(255,92,122,.04); border: 1px solid rgba(255,92,122,.12);
-      border-radius: 10px; padding: .85rem; max-width: 450px;
-      transition: border-color .2s, background .2s;
-    }
-    .secu-item:hover { border-color: rgba(255,92,122,.3); background: rgba(255,92,122,.08); }
-
+    .tl-card:hover { border-color: rgba(29,78,216,.3); transform: translateX(3px); }
+    .tl-date { font-size: .72rem; color: var(--c3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .3rem; }
+    .tl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; flex-wrap: wrap; }
+    .tl-title { font-family: var(--fh); font-weight: 700; font-size: 1rem; }
+    .tl-org { font-size: .82rem; color: var(--muted); margin-top: .1rem; }
+    .tl-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; margin-top: .7rem; }
+    .tl-list { list-style: none; margin-top: .7rem; display: grid; gap: .35rem; }
+    .tl-list li { font-size: .8rem; color: var(--muted); padding-left: 1.1rem; position: relative; line-height: 1.5; }
+    .tl-list li::before { content: '▹'; position: absolute; left: 0; color: var(--c3); }
+    .tl-list strong { color: var(--text); font-weight: 500; }
 
     /* ============================================================
-       11. SECTION LAB PERSONNEL
-       Topologie des VMs en grille + bandeau PingCastle.
-       Chaque nœud a une couleur de survol différente selon son rôle.
+       10. PROJETS
     ============================================================ */
-    .lab-card {
-      background: var(--surface);
-      border: 1px solid rgba(255,92,122,.15);
-      border-radius: 20px; padding: 2.5rem;
-      position: relative; overflow: hidden;
+    .project-main {
+      background: var(--surface2); border: 1px solid rgba(14,165,233,.15);
+      border-radius: 20px; padding: 2.5rem; margin-bottom: 1.2rem;
+      --grad: linear-gradient(90deg, var(--c2), var(--c4), var(--c5));
     }
-    .lab-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--c2), var(--c4), var(--c5));
+    .pj-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    .pj-kicker { font-size: .72rem; color: var(--c1); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .3rem; }
+    .pj-title { font-family: var(--fh); font-size: 1.4rem; font-weight: 800; }
+    .pj-desc { font-size: .9rem; color: var(--muted); line-height: 1.7; max-width: 780px; margin-bottom: 1.8rem; }
+    .pj-desc strong { color: var(--text); font-weight: 500; }
+
+    .sub-label {
+      font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em;
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
     }
+    .sub-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.06); }
 
-    .lab-subtitle { font-size: .88rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.6; }
-    .lab-subtitle strong { color: var(--text); }
+    /* Bandes VLAN */
+    .vlans { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin-bottom: 1.8rem; }
+    .vlan {
+      border-radius: 10px; padding: .8rem 1rem; background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06); border-left: 3px solid var(--v);
+    }
+    .vlan-id { font-family: var(--fh); font-weight: 700; font-size: .85rem; }
+    .vlan-net { font-size: .74rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; margin-top: .15rem; }
 
-    /* Grille des nœuds VM — s'adapte automatiquement à la largeur */
-    .topo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-
-    /* Carte d'un nœud VM */
+    /* Nœuds VM */
+    .topo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: .9rem; margin-bottom: 1.8rem; }
     .topo-node {
-      background: var(--surface2);
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 14px; padding: 1.1rem .8rem;
-      text-align: center;
-      position: relative; overflow: hidden;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px; padding: 1rem .8rem; text-align: center;
       transition: transform .3s, border-color .3s, box-shadow .3s;
-      cursor: default;
     }
-    .topo-node:hover { transform: translateY(-4px) scale(1.02); }
+    .topo-node:hover { transform: translateY(-4px); border-color: var(--h); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+    .tn-icon { font-size: 1.4rem; margin-bottom: .4rem; }
+    .tn-name { font-family: var(--fh); font-size: .8rem; font-weight: 700; margin-bottom: .15rem; }
+    .tn-role { font-size: .68rem; color: var(--muted); line-height: 1.35; }
 
-    /* Halo lumineux interne au survol */
-    .topo-node::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at center, rgba(108,59,255,.08), transparent 70%);
-      opacity: 0; transition: opacity .3s;
+    .e6-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .e6-item {
+      display: flex; gap: .8rem; align-items: flex-start;
+      background: rgba(29,78,216,.04); border: 1px solid rgba(29,78,216,.15);
+      border-radius: 12px; padding: 1rem;
     }
-    .topo-node:hover::after { opacity: 1; }
-
-    .tn-icon { font-size: 1.5rem; margin-bottom: .5rem; }
-    .tn-name { font-family: var(--fh); font-size: .78rem; font-weight: 700; margin-bottom: .2rem; }
-    .tn-role { font-size: .68rem; color: var(--muted); line-height: 1.3; }
-
-    /* Badge "PingCastle ✓" sur le nœud AD */
-    .tn-badge {
-      display: inline-block; margin-top: .4rem; padding: 2px 7px;
-      border-radius: 4px; font-size: .62rem;
-      background: rgba(255,154,60,.15); color: #FFB56B;
-      border: 1px solid rgba(255,154,60,.25);
+    .e6-num {
+      font-family: var(--fh); font-weight: 800; font-size: 1.2rem; color: var(--c1); line-height: 1;
     }
+    .e6-text { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+    .e6-text strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; }
 
-    /* Couleurs de survol spécifiques selon le type de VM */
-    .topo-node.node-pfsense:hover { border-color: rgba(255,92,122,.4); box-shadow: 0 8px 24px rgba(255,92,122,.2); }
-    .topo-node.node-ad            { border-color: rgba(255,154,60,.25); background: rgba(255,154,60,.04); } /* toujours actif */
-    .topo-node.node-ad:hover      { border-color: rgba(255,154,60,.4);  box-shadow: 0 8px 24px rgba(255,154,60,.2); }
-    .topo-node.node-kali:hover    { border-color: rgba(200,64,233,.4);  box-shadow: 0 8px 24px rgba(200,64,233,.2); }
-    .topo-node.node-meta:hover    { border-color: rgba(255,92,122,.4);  box-shadow: 0 8px 24px rgba(255,92,122,.15); }
-    .topo-node.node-glpi:hover    { border-color: rgba(0,212,170,.4);   box-shadow: 0 8px 24px rgba(0,212,170,.15); }
-    .topo-node.node-db:hover      { border-color: rgba(108,59,255,.4);  box-shadow: 0 8px 24px rgba(108,59,255,.15); }
-    .topo-node.node-client:hover  { border-color: rgba(108,59,255,.4); }
-
-    /* Bandeau explicatif PingCastle */
-    .pingcastle-banner {
-      background: rgba(255,154,60,.07); border: 1px solid rgba(255,154,60,.2);
-      border-radius: 12px; padding: 1.2rem 1.5rem;
-      display: flex; align-items: flex-start; gap: 1rem;
+    /* Autres projets */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+    .pj-card {
+      background: var(--surface2); border: 1px solid rgba(0,0,0,.3); box-shadow: 0 1px 3px rgba(255,255,255,.04);
+      border-radius: 16px; padding: 1.6rem; display: flex; flex-direction: column;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
     }
-    .pc-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
-    .pc-title { font-size: .9rem; font-weight: 500; color: #FFB56B; margin-bottom: .3rem; }
-    .pc-desc { font-size: .81rem; color: var(--muted); line-height: 1.6; }
-    .pc-desc strong { color: var(--text); }
-
+    .pj-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.14); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+    .pj-card .pj-icon { font-size: 1.6rem; margin-bottom: .7rem; }
+    .pj-card .pj-kicker { color: var(--kc, var(--c3)); }
+    .pj-card .pj-title { font-size: 1.05rem; margin-bottom: .6rem; }
+    .pj-card .pj-desc { font-size: .82rem; margin-bottom: 1rem; flex: 1; }
+    .pj-card .tags .tag { font-size: .68rem; padding: 2px 9px; }
 
     /* ============================================================
-       12. SECTION CERTIFICATIONS
-       Même logique que "À propos" : fond --surface + trait coloré.
-       Grille de cartes avec icône colorée + texte.
+       11. CERTIFICATIONS
     ============================================================ */
-    .certs-section { background: var(--surface); }
-    .certs-section::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--c4), transparent);
-    }
-
-    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
     .cert-card {
-      background: var(--surface2); border: 1px solid rgba(255,255,255,.06);
-      border-radius: 14px; padding: 1.2rem;
-      display: flex; align-items: flex-start; gap: .9rem;
+      background: var(--surface2); border: 1px solid rgba(0,0,0,.3); box-shadow: 0 1px 3px rgba(255,255,255,.04);
+      border-radius: 14px; padding: 1.2rem; display: flex; align-items: flex-start; gap: .9rem;
       transition: transform .3s, border-color .3s, box-shadow .3s;
     }
     .cert-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.14); box-shadow: 0 8px 32px rgba(0,0,0,.3); }
-
     .cert-icon {
-      width: 42px; height: 42px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 1.1rem;
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
     }
-    .cert-name  { font-size: .88rem; font-weight: 500; margin-bottom: .2rem; }
-    .cert-org   { font-size: .76rem; color: var(--muted); }
-
-    /* Badges de statut de certification */
-    .cert-status {
-      display: inline-block; margin-top: .4rem;
-      padding: 2px 8px; border-radius: 4px; font-size: .68rem;
-    }
-    .status-ongoing { background: rgba(255,154,60,.12); color: #FFB56B; border: 1px solid rgba(255,154,60,.2); }
-    .status-done    { background: rgba(0,212,170,.1);    color: var(--c3); border: 1px solid rgba(0,212,170,.2); }
-
+    .cert-name { font-size: .88rem; font-weight: 500; margin-bottom: .2rem; }
+    .cert-org  { font-size: .76rem; color: var(--muted); margin-bottom: .5rem; }
 
     /* ============================================================
-       13. SECTION CONTACT
-       Carte de contact avec trait dégradé 3 couleurs en haut.
-       Liens cliquables avec animation de glissement au survol.
+       12. CONTACT
     ============================================================ */
-    .contact-section { overflow: hidden; }
-
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
     .contact-wrap {
-      background: var(--surface); border: 1px solid rgba(108,59,255,.2);
-      border-radius: 20px; padding: 2.5rem; max-width: 520px;
-      position: relative; overflow: hidden;
-      transition: box-shadow .3s;
+      background: var(--surface); border: 1px solid rgba(29,78,216,.2);
+      border-radius: 20px; padding: 2.5rem; transition: box-shadow .3s;
+      --grad: linear-gradient(90deg, var(--c1), var(--c5), var(--c2));
     }
-    .contact-wrap:hover { box-shadow: 0 20px 60px rgba(108,59,255,.15); }
-    .contact-wrap::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--c1), var(--c5), var(--c2));
-    }
-
+    .contact-wrap:hover { box-shadow: 0 20px 60px rgba(29,78,216,.15); }
     .ct-title { font-family: var(--fh); font-size: 1.4rem; font-weight: 800; margin-bottom: .4rem; }
     .ct-sub   { color: var(--muted); font-size: .88rem; margin-bottom: 1.6rem; line-height: 1.6; }
-
     .contact-links { display: flex; flex-direction: column; gap: .8rem; }
-
-    /* Lien de contact individuel */
     .cl {
-      display: flex; align-items: center; gap: .9rem;
-      padding: .8rem 1.1rem;
+      display: flex; align-items: center; gap: .9rem; padding: .8rem 1.1rem;
       background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
-      border-radius: 10px; text-decoration: none; color: var(--text);
+      border-radius: 10px; text-decoration: none; color: var(--text); font-size: .88rem;
       transition: border-color .25s, background .25s, transform .2s;
-      font-size: .88rem;
     }
-    .cl:hover { border-color: rgba(108,59,255,.4); background: rgba(108,59,255,.07); transform: translateX(4px); }
-
+    .cl:hover { border-color: rgba(29,78,216,.4); background: rgba(29,78,216,.07); transform: translateX(4px); }
     .cl-icon { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: .8rem; flex-shrink: 0; font-weight: 600; }
-    .cl-text  { flex: 1; }
+    .cl-text { flex: 1; word-break: break-all; }
     .cl-arrow { font-size: .75rem; color: var(--muted); transition: transform .2s; }
-    .cl:hover .cl-arrow { transform: translateX(3px); } /* flèche glisse vers la droite */
+    .cl:hover .cl-arrow { transform: translateX(3px); }
 
+    .dispo-list { list-style: none; display: grid; gap: .9rem; }
+    .dispo-list li {
+      display: flex; gap: .9rem; align-items: flex-start;
+      background: var(--surface); border: 1px solid rgba(255,255,255,.06);
+      border-radius: 12px; padding: 1rem 1.1rem;
+    }
+    .dispo-list .di { font-size: 1.1rem; }
+    .dispo-list b { display: block; font-weight: 500; font-size: .88rem; }
+    .dispo-list span { font-size: .8rem; color: var(--muted); }
 
     /* ============================================================
-       14. FOOTER
+       13. FOOTER
     ============================================================ */
     footer {
-      text-align: center; padding: 2rem 3rem;
-      font-size: .78rem; color: var(--muted2);
-      border-top: 1px solid rgba(255,255,255,.05);
-      position: relative;
+      text-align: center; padding: 2rem 3rem; font-size: .78rem; color: var(--muted2);
+      border-top: 1px solid rgba(255,255,255,.05); position: relative;
     }
-    /* Trait lumineux centré en haut du footer */
     footer::before {
-      content: '';
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 200px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--c1), transparent);
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 1px; background: linear-gradient(90deg, transparent, var(--c1), transparent);
     }
-    footer span { color: var(--c2); } /* Nom en rose */
-
+    footer span { color: var(--c2); }
 
     /* ============================================================
-       15. KEYFRAMES D'ANIMATION
+       14. KEYFRAMES
     ============================================================ */
-
-    /* Entrée depuis le haut (hero-tag) */
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Entrée depuis le bas (titres, description, boutons) */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(25px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Entrée depuis la droite (hero-card) — garde le translateY(-50%) initial */
-    @keyframes fadeInRight {
-      from { opacity: 0; transform: translateY(-50%) translateX(30px); }
-      to   { opacity: 1; transform: translateY(-50%) translateX(0); }
-    }
-
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInUp   { from { opacity: 0; transform: translateY(25px); }  to { opacity: 1; transform: none; } }
+    @keyframes fadeInRight{ from { opacity: 0; transform: translateX(30px); }  to { opacity: 1; transform: none; } }
 
     /* ============================================================
-       16b. PHOTO DE PROFIL — OPTION A (fichier externe)
-       .hero-photo-wrap  : cadre circulaire avec bordure dégradée animée
-       .hero-photo       : la balise <img> elle-même (cercle parfait)
-       .hero-photo-badge : badge "SISR" en bas à droite de la photo
-       .nav-avatar       : mini cercle 34px dans la barre de navigation
-       .btn-sec-link     : reset du lien autour du bouton CV
+       15. RESPONSIVE
     ============================================================ */
-
-    /* Reset du lien autour du bouton CV (enlève soulignement etc.) */
-    .btn-sec-link {
-      text-decoration: none;
-      display: inline-block;
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .about-grid, .timeline-cols, .contact-grid, .e6-grid { grid-template-columns: 1fr; }
+      nav, nav.scrolled { padding: .8rem 1.5rem; }
+      section { padding: 3.5rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .project-main, .contact-wrap { padding: 1.6rem; }
+      .nav-links { gap: 1.1rem; }
+    }
+    @media (max-width: 760px) {
+      .nav-toggle { display: block; }
+      .nav-contact-btn { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: .5rem 1.5rem 1rem;
+        background: rgba(11,18,32,.97); border-bottom: 1px solid rgba(29,78,216,.15);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: .8rem 0; }
+      .nav-links a::after { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
     }
 
-    /* Conteneur principal de la photo dans le hero */
-    .hero-photo-wrap {
-      position: relative;
-      width: 155px;
-      height: 155px;
-      margin-bottom: 1.6rem; /* espace avant le badge BTS SIO */
-      animation: fadeInUp .9s ease .05s both; /* apparition vers le haut */
+    /* Respecte le réglage « réduire les animations » du système */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      .skfill, .sk-prog { transform: scaleX(1); }
     }
-
-    /*
-      Anneau dégradé animé qui entoure la photo.
-      Utilise un pseudo-élément ::before légèrement plus grand que la photo.
-      Le dégradé tourne en continu grâce à background-position.
-    */
-    .hero-photo-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -3px; /* 3px de débordement = épaisseur de l'anneau */
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3), var(--c1));
-      background-size: 300% 300%;
-      animation: gradientSpin 4s linear infinite; /* rotation du dégradé */
-      z-index: 0;
-    }
-
-    /* Rotation continue du dégradé de l'anneau */
-    @keyframes gradientSpin {
-      0%   { background-position: 0%   50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0%   50%; }
-    }
-
-    /* La photo elle-même : cercle parfait, recadré sur le visage */
-    .hero-photo {
-      position: relative;
-      z-index: 1;           /* passe devant l'anneau ::before */
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;        /* recadre sans déformer l'image */
-      object-position: center top; /* centre sur le haut (visage) */
-      border: 3px solid var(--bg); /* espace sombre entre photo et anneau */
-      display: block;
-    }
-
-    /* Badge "SISR" superposé en bas à droite de la photo */
-    .hero-photo-badge {
-      position: absolute;
-      bottom: 6px;
-      right: 2px;
-      z-index: 2;
-      background: linear-gradient(135deg, var(--c1), var(--c5));
-      border: 2px solid var(--bg);
-      border-radius: 100px;
-      padding: 3px 10px;
-      font-size: .62rem;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: .06em;
-      white-space: nowrap;
-    }
-
-    /* Mini avatar circulaire dans la barre de navigation */
-    .nav-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top; /* cadre sur le visage */
-      border: 2px solid rgba(108,59,255,0.45); /* bordure violet douce */
-      transition: border-color .25s, transform .2s;
-      cursor: none;
-      flex-shrink: 0;
-      margin-left: .5rem;
-    }
-    .nav-avatar:hover {
-      border-color: var(--c2); /* rose au survol */
-      transform: scale(1.08);
-    }
-
-    /* ============================================================
-       16. RESPONSIVE — MOBILE / TABLETTE
-       Supprime les éléments trop larges et réorganise les grilles
-       en une seule colonne pour les petits écrans.
-    ============================================================ */
-    @media (max-width: 900px) {
-      .hero-card      { display: none; }         /* cache la carte flottante */
-      .about-grid     { grid-template-columns: 1fr; }
-      .missions-grid  { grid-template-columns: 1fr; }
-      nav             { padding: .9rem 1.5rem; }
-      section         { padding: 3.5rem 1.5rem; }
-      .hero           { padding: 7rem 1.5rem 3rem; }
-      .nav-links      { gap: 1.2rem; }
-    }
-
-    @media (max-width: 600px) {
-      .nav-links      { display: none; }         /* cache les liens nav sur mobile */
-      h1.hero-name    { font-size: 2.4rem; }
-    }
-
   </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       CURSEUR PERSONNALISÉ
-       Deux divs superposés positionnés par JavaScript :
-       - #cursor      : point central (suit la souris en temps réel)
-       - #cursor-ring : anneau avec inertie (suit avec un léger retard)
-  ============================================================ -->
   <div id="cursor"></div>
   <div id="cursor-ring"></div>
 
-
   <!-- ============================================================
-       NAVIGATION FIXE
-       Reste visible en haut pendant le scroll.
-       La classe .scrolled est ajoutée par JS au-delà de 60px.
+       NAVIGATION
   ============================================================ -->
   <nav id="nav">
-    <div class="nav-logo">AAK • Portfolio SISR</div>
-    <ul class="nav-links">
+    <a href="#home" class="nav-left">
+      <img src="data:image/jpeg;base64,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" alt="" class="nav-avatar" onerror="this.style.display='none'">
+      <span class="nav-logo">AAK • Portfolio SISR</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about">À propos</a></li>
       <li><a href="#skills">Compétences</a></li>
-      <li><a href="#stage">Stage</a></li>
-      <li><a href="#lab">Lab</a></li>
-      <li><a href="#certs">Formations</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#certs">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <!-- Bouton qui scrolle directement vers la section contact -->
-    <button class="nav-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
-      Me contacter
-    </button>
 
-    <!--
-      MINI AVATAR DANS LA NAV — FICHIER EXTERNE
-      ➜ Place ta photo dans le même dossier que index.html
-        et nomme-la exactement : photo_abakar.jpg
-      onerror : masque l'image automatiquement si le fichier est introuvable
-    -->
-    <img
-      src="photo_abakar.jpeg"
-      alt="ABAKAR ADOUM KELLE"
-      class="nav-avatar"
-      title="ABAKAR ADOUM KELLE — BTS SIO SISR"
-      onerror="this.style.display='none'"
-    >
-
+    <a href="#contact" class="nav-contact-btn">Me contacter</a>
   </nav>
 
 
   <!-- ============================================================
-       SECTION HERO — PAGE D'ACCUEIL
-       Structure en couches :
-       1. Orbes lumineux (.orb-1/2/3) — arrière-plan flou animé
-       2. Grille (.hero-grid) — quadrillage violet transparent
-       3. Particules (#particles) — points colorés générés par JS
-       4. Contenu (.hero-content) — texte + boutons
-       5. Carte flottante (.hero-card) — stats de compétences
+       HERO
   ============================================================ -->
   <section class="hero" id="home">
-
-    <!-- Orbes lumineux flottants (animation CSS orbFloat) -->
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-
-    <!-- Grille de fond avec fondu radial -->
     <div class="hero-grid"></div>
-
-    <!-- Conteneur des particules flottantes (remplies par JS) -->
     <div id="particles"></div>
 
-    <!-- Contenu principal du hero -->
-    <div class="hero-content">
+    <div class="hero-inner">
+      <div class="hero-content">
 
-      <!--
-        PHOTO DE PROFIL DANS LE HERO — FICHIER EXTERNE
-        ➜ Place ta photo dans le même dossier que index.html
-          et nomme-la exactement : photo_abakar.jpg
-        Le cadre circulaire avec bordure dégradée animée est géré par CSS (.hero-photo-wrap).
-        onerror : masque toute la div photo si le fichier est introuvable.
-      -->
-      <div class="hero-photo-wrap">
-        <img
-          src="photo_abakar.jpeg"
-          alt="ABAKAR ADOUM KELLE"
-          class="hero-photo"
-          onerror="this.parentElement.style.display='none'"
-        >
-        <!-- Badge SISR superposé en bas à droite de la photo -->
-        <span class="hero-photo-badge">SISR</span>
-      </div>
-
-      <!-- Badge statut avec point vert clignotant -->
-      <div class="hero-tag">
-        <span class="status-dot"></span>
-        BTS SIO — Option SISR
-      </div>
-
-      <!-- Titre h1 : "ABAKAR" en blanc + "ADOUM KELLÉ" en dégradé avec typewriter JS -->
-      <h1 class="hero-name">
-        <span class="line1">ABAKAR</span>
-        <span class="line2">ADOUM KELLE</span>
-        <!-- La ligne 2 est vidée puis remplie lettre par lettre par le JS (typewriter) -->
-      </h1>
-
-      <!-- Description courte -->
-      <p class="hero-desc">
-        Étudiant en <strong>BTS SIO option SISR</strong>, à
-        <strong>MyDigitalSchool d'Angers</strong>. Passionné par les réseaux, la cybersécurité et l'administration système —
-        je construis et audite mes propres infrastructures virtuelles.
-      </p>
-
-      <!-- Boutons d'action -->
-      <div class="hero-btns">
-        <!-- Scroll vers la section stage -->
-        <button class="btn-primary" onclick="document.getElementById('stage').scrollIntoView({behavior:'smooth'})">
-          Voir mon stage →
-        </button>
-        <!-- Le bouton pointe vers ton fichier CV externe -->
-<a href="cv_Abakar Adoum Kelle.pdf" download="cv_Abakar Adoum Kelle.pdf">
-  <button class="btn-sec">Télécharger mon CV</button>
-</a>
-        </button>
-      </div>
-
-    </div><!-- /.hero-content -->
-
-    <!-- Carte flottante à droite (cachée sur mobile) -->
-    <div class="hero-card">
-      <div class="fc-title">Compétences clés</div>
-
-      <!-- Chaque ligne = label + pourcentage + barre animée -->
-      <div class="stat-row">
-        <span class="sl">Maintenance IT</span>
-        <span class="sv" style="color:#A98BFF">92%</span>
-      </div>
-      <div class="skbar">
-        <div class="skfill" style="background:linear-gradient(90deg,var(--c1),var(--c2));width:92%"></div>
-      </div>
-
-      <div class="stat-row">
-        <span class="sl">Réseaux</span>
-        <span class="sv" style="color:#FF7891">80%</span>
-      </div>
-      <div class="skbar">
-        <div class="skfill" style="background:linear-gradient(90deg,var(--c2),var(--c4));width:80%"></div>
-      </div>
-
-      <div class="stat-row">
-        <span class="sl">Sécurité AD</span>
-        <span class="sv" style="color:#00D4AA">75%</span>
-      </div>
-      <div class="skbar">
-        <div class="skfill" style="background:linear-gradient(90deg,var(--c3),var(--c1));width:75%"></div>
-      </div>
-
-      <div class="stat-row">
-        <span class="sl">Virtualisation</span>
-        <span class="sv" style="color:#FFB56B">82%</span>
-      </div>
-      <div class="skbar" style="margin-bottom:0">
-        <div class="skfill" style="background:linear-gradient(90deg,var(--c4),var(--c5));width:82%"></div>
-      </div>
-    </div><!-- /.hero-card -->
-
-  </section><!-- /#home -->
-
-
-  <!-- ============================================================
-       SECTION À PROPOS
-       Présentation personnelle + 4 statistiques chiffrées.
-       Les éléments avec .reveal s'animent au scroll via JS.
-  ============================================================ -->
-  <section id="about" class="about-section">
-    <div class="section-inner">
-
-      <!-- Label et titre de section -->
-      <div class="s-label reveal">Qui suis-je</div>
-      <div class="s-title reveal reveal-delay-1">À propos de moi</div>
-
-      <div class="about-grid">
-
-        <!-- Colonne gauche : texte + tags -->
-        <div class="reveal reveal-delay-2">
-          <p class="about-text">
-            Je suis <strong>ABAKAR ADOUM KELLÉ</strong>, étudiant en <strong>BTS SIO option SISR</strong>
-            (Solutions d'Infrastructure, Systèmes et Réseaux). J'ai effectué un stage chez <strong>Info2R</strong>
-            en tant que technicien de maintenance informatique, où j'ai acquis une expérience concrète sur des
-            interventions matérielles et logicielles variées.
-          </p>
-          <p class="about-text" style="margin-top:1rem">
-            En parallèle, je développe un <strong>lab personnel complet</strong> avec des machines virtuelles :
-            AD, pfSense, GLPI, Kali Linux, Metasploitable... jusqu'à l'audit de sécurité Active Directory avec
-            <strong>PingCastle</strong>. Une approche offensive et défensive qui me passionne au quotidien.
-          </p>
-          <!-- Tags compétences -->
-          <div class="about-tags">
-            <span class="tag">Technicien IT</span>
-            <span class="tag">Admin réseau</span>
-            <span class="tag">Sécurité AD</span>
-            <span class="tag">Linux / Windows</span>
-            <span class="tag">Virtualisation</span>
-            <span class="tag">Pentest</span>
-          </div>
+        <div class="hero-photo-wrap">
+          <img src="data:image/jpeg;base64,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" alt="Photo d'Abakar Adoum Kelle" class="hero-photo"
+               onerror="this.parentElement.style.display='none'">
+          <span class="hero-photo-badge">SISR</span>
         </div>
 
-        <!-- Colonne droite : grille 2x2 de stats chiffrées -->
-        <div class="stats-mini reveal reveal-delay-3">
-          <div class="sm">
-            <div class="sm-val" style="background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">1</div>
-            <div class="sm-label">Stage réalisé<br>Info2R</div>
-          </div>
-          <div class="sm">
-            <div class="sm-val" style="background:linear-gradient(135deg,var(--c2),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent">8</div>
-            <div class="sm-label">VMs dans<br>mon lab</div>
-          </div>
-          <div class="sm">
-            <div class="sm-val" style="background:linear-gradient(135deg,var(--c3),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent">2</div>
-            <div class="sm-label">OS maîtrisés<br>Linux & Windows</div>
-          </div>
-          <div class="sm">
-            <div class="sm-val" style="background:linear-gradient(135deg,var(--c4),var(--c5));-webkit-background-clip:text;-webkit-text-fill-color:transparent">BTS</div>
-            <div class="sm-label">SIO — SISR<br>En cours</div>
-          </div>
+        <div class="hero-tag">
+          <span class="status-dot"></span>
+          Recherche une alternance — disponible
         </div>
 
-      </div><!-- /.about-grid -->
-    </div><!-- /.section-inner -->
-  </section><!-- /#about -->
+        <h1 class="hero-name">
+          <span class="line1">ABAKAR</span>
+          <span class="line2" data-text="ADOUM KELLE">ADOUM KELLE</span>
+        </h1>
 
-
-  <!-- ============================================================
-       SECTION COMPÉTENCES TECHNIQUES
-       6 cartes en grille responsive. Chaque carte contient :
-       - une icône emoji
-       - un nom + description de la compétence
-       - une barre de niveau animée au scroll (via IntersectionObserver)
-       L'attribut data-width sur .sk-prog donne la largeur cible
-       mais c'est la propriété width inline qui est utilisée ici.
-  ============================================================ -->
-  <section id="skills" class="skills-section">
-    <div class="section-inner">
-      <div class="s-label reveal">Savoir-faire</div>
-      <div class="s-title reveal reveal-delay-1">Compétences techniques</div>
-      <div class="skills-grid">
-
-        <!-- Carte 1 : Maintenance matérielle -->
-        <div class="sk reveal reveal-delay-1">
-          <div class="sk-icon">🔧</div>
-          <div class="sk-name">Maintenance matérielle</div>
-          <div class="sk-desc">Remplacement dalle, RAM, disque dur, clavier, pâte thermique processeur</div>
-          <div class="sk-bar">
-            <div class="sk-prog" style="background:linear-gradient(90deg,var(--c1),var(--c2));width:92%"></div>
-          </div>
-        </div>
-
-        <!-- Carte 2 : Installation d'OS -->
-        <div class="sk reveal reveal-delay-2">
-          <div class="sk-icon">💿</div>
-          <div class="sk-name">Installation d'OS</div>
-          <div class="sk-desc">Déploiement Linux (Debian/Ubuntu/Kali) et Windows, configuration post-install</div>
-          <div class="sk-bar">
-            <div class="sk-prog" style="background:linear-gradient(90deg,var(--c2),var(--c4));width:88%"></div>
-          </div>
-        </div>
-
-        <!-- Carte 3 : Sécurité Windows / AD -->
-        <div class="sk reveal reveal-delay-3">
-          <div class="sk-icon">🛡️</div>
-          <div class="sk-name">Sécurité Windows / AD</div>
-          <div class="sk-desc">Récupération de mot de passe, audit AD PingCastle, GPO, gestion des comptes</div>
-          <div class="sk-bar">
-            <div class="sk-prog" style="background:linear-gradient(90deg,var(--c3),var(--c1));width:75%"></div>
-          </div>
-        </div>
-
-        <!-- Carte 4 : Réseaux & pfSense -->
-        <div class="sk reveal reveal-delay-1">
-          <div class="sk-icon">🌐</div>
-          <div class="sk-name">Réseaux & pfSense</div>
-          <div class="sk-desc">Configuration pfSense, règles de filtrage, segmentation réseau, VPN</div>
-          <div class="sk-bar">
-            <div class="sk-prog" style="background:linear-gradient(90deg,var(--c4),var(--c5));width:78%"></div>
-          </div>
-        </div>
-
-        <!-- Carte 5 : Active Directory -->
-        <div class="sk reveal reveal-delay-2">
-          <div class="sk-icon">🖥️</div>
-          <div class="sk-name">Active Directory</div>
-          <div class="sk-desc">Déploiement AD DS, gestion utilisateurs/groupes, DNS/DHCP, domaine</div>
-          <div class="sk-bar">
-            <div class="sk-prog" style="background:linear-gradient(90deg,var(--c1),var(--c3));width:80%"></div>
-          </div>
-        </div>
-
-        <!-- Carte 6 : Virtualisation -->
-        <div class="sk reveal reveal-delay-3">
-          <div class="sk-icon">⚙️</div>
-          <div class="sk-name">Virtualisation</div>
-          <div class="sk-desc">VirtualBox/VMware — lab complet VMs interconnectées et fonctionnelles</div>
-          <div class="sk-bar">
-            <div class="sk-prog" style="background:linear-gradient(90deg,var(--c5),var(--c2));width:82%"></div>
-          </div>
-        </div>
-
-      </div><!-- /.skills-grid -->
-    </div><!-- /.section-inner -->
-  </section><!-- /#skills -->
-
-
-  <!-- ============================================================
-       SECTION STAGE — INFO2R
-       Détaille les missions effectuées pendant le stage.
-       Divisée en 2 blocs :
-       - Tâches maintenance (grille 2 colonnes, 6 items)
-       - Tâches sécurité (1 item, fond rose discret)
-  ============================================================ -->
-  <section id="stage" class="stage-section">
-    <div class="section-inner">
-      <div class="s-label reveal">Expérience professionnelle</div>
-      <div class="s-title reveal reveal-delay-1">Stage — Info2R</div>
-
-      <div class="stage-card reveal reveal-delay-2">
-
-        <!-- En-tête de la carte : nom + rôle + badge -->
-        <div class="stage-header">
-          <div>
-            <div class="stage-co">Info2R</div>
-            <div class="stage-role">Technicien de maintenance informatique • Stage BTS SIO SISR</div>
-          </div>
-          <div class="stage-badge">
-            <span class="status-dot"></span>
-            Stage validé
-          </div>
-        </div>
-
-        <!-- Bloc tâches de maintenance -->
-        <div class="missions-block">
-          <div class="missions-label">Tâches maintenance informatique</div>
-          <div class="missions-grid">
-
-            <!-- Mission 1 : Diagnostic -->
-            <div class="mission-item">
-              <span class="m-icon">🔍</span>
-              <div class="m-text">
-                <strong>Détection de pannes</strong>
-                Diagnostic matériel et logiciel, identification des composants défaillants et préconisations
-              </div>
-            </div>
-
-            <!-- Mission 2 : Dalle -->
-            <div class="mission-item">
-              <span class="m-icon">📱</span>
-              <div class="m-text">
-                <strong>Changement de dalle</strong>
-                Démontage et remplacement d'écrans sur ordinateurs portables
-              </div>
-            </div>
-
-            <!-- Mission 3 : RAM et HDD/SSD -->
-            <div class="mission-item">
-              <span class="m-icon">💾</span>
-              <div class="m-text">
-                <strong>RAM & Disque dur</strong>
-                Remplacement et upgrade de mémoire vive et stockage (HDD/SSD)
-              </div>
-            </div>
-
-            <!-- Mission 4 : Clavier -->
-            <div class="mission-item">
-              <span class="m-icon">⌨️</span>
-              <div class="m-text">
-                <strong>Changement de clavier</strong>
-                Démontage et remplacement de claviers sur ordinateurs portables
-              </div>
-            </div>
-
-            <!-- Mission 5 : OS -->
-            <div class="mission-item">
-              <span class="m-icon">💿</span>
-              <div class="m-text">
-                <strong>Installation d'OS</strong>
-                Déploiement Linux et Windows, partitionnement, configuration post-installation
-              </div>
-            </div>
-
-            <!-- Mission 6 : Pâte thermique -->
-            <div class="mission-item">
-              <span class="m-icon">🌡️</span>
-              <div class="m-text">
-                <strong>Pâte thermique processeur</strong>
-                Remplacement sur CPU pour résoudre les problèmes de surchauffe
-              </div>
-            </div>
-
-          </div><!-- /.missions-grid -->
-        </div><!-- /.missions-block -->
-
-        <!-- Bloc tâches sécurité (séparé par un trait horizontal) -->
-        <div class="secu-block">
-          <div class="missions-label">Tâches sécurité</div>
-          <div class="secu-item">
-            <span class="m-icon">🔑</span>
-            <div class="m-text">
-              <strong>Récupération de mot de passe Windows</strong>
-              Récupération et réinitialisation de sessions Windows bloquées — intervention sécurisée sur les accès système
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /.stage-card -->
-    </div><!-- /.section-inner -->
-  </section><!-- /#stage -->
-
-
-  <!-- ============================================================
-       SECTION LAB PERSONNEL
-       Topologie visuelle du home lab virtuel en grille de nœuds.
-       Chaque nœud représente une VM avec icône, nom et rôle.
-       Le nœud AD est mis en évidence (couleur orangée) car il
-       contient PingCastle. Un bandeau informatif explique l'outil.
-  ============================================================ -->
-  <section id="lab" class="lab-section">
-    <div class="section-inner">
-      <div class="s-label reveal">Projet personnel</div>
-      <div class="s-title reveal reveal-delay-1">Lab virtuel personnel</div>
-
-      <div class="lab-card reveal reveal-delay-2">
-
-        <p class="lab-subtitle">
-          Infrastructure virtuelle complète simulant un <strong>SI d'entreprise</strong> —
-          pare-feu, annuaire, helpdesk, base de données et machines d'attaque/défense interconnectées.
+        <p class="hero-desc">
+          Étudiant en <strong>2<sup>e</sup> année de BTS SIO option SISR</strong> à
+          <strong>MyDigitalSchool Angers</strong>, titulaire d'une <strong>licence en informatique</strong>.
+          Je conçois, sécurise et documente des infrastructures virtualisées :
+          Proxmox, VLAN, OPNsense, Active Directory, 802.1X.
         </p>
 
-        <!-- Grille des VMs / nœuds du lab -->
-        <div class="topo-grid">
-
-          <!-- pfSense : pare-feu / routeur — en rouge au survol -->
-          <div class="topo-node node-pfsense">
-            <div class="tn-icon">🔥</div>
-            <div class="tn-name">pfSense</div>
-            <div class="tn-role">Pare-feu / Routeur</div>
-          </div>
-
-          <!-- Active Directory : toujours mis en avant (bordure orangée) -->
-          <!-- PingCastle y est installé — badge affiché en permanence -->
-          <div class="topo-node node-ad">
-            <div class="tn-icon">🖥️</div>
-            <div class="tn-name">Active Directory</div>
-            <div class="tn-role">Windows Server AD DS</div>
-            <span class="tn-badge">PingCastle ✓</span>
-          </div>
-
-          <!-- Poste client joint au domaine AD -->
-          <div class="topo-node node-client">
-            <div class="tn-icon">💻</div>
-            <div class="tn-name">Client</div>
-            <div class="tn-role">Poste Windows joint au domaine</div>
-          </div>
-
-          <!-- GLPI : outil de ticketing IT (s'appuie sur MariaDB) -->
-          <div class="topo-node node-glpi">
-            <div class="tn-icon">🎫</div>
-            <div class="tn-name">GLPI</div>
-            <div class="tn-role">Ticketing / ITSM</div>
-          </div>
-
-          <!-- MariaDB : base de données pour GLPI -->
-          <div class="topo-node node-db">
-            <div class="tn-icon">🗄️</div>
-            <div class="tn-name">MariaDB</div>
-            <div class="tn-role">Base de données GLPI</div>
-          </div>
-
-          <!-- Kali Linux : machine attaquante pour les tests de pénétration -->
-          <div class="topo-node node-kali">
-            <div class="tn-icon">🐉</div>
-            <div class="tn-name">Kali Linux</div>
-            <div class="tn-role">Pentest / Audit</div>
-          </div>
-
-          <!-- Metasploitable : machine volontairement vulnérable comme cible -->
-          <div class="topo-node node-meta">
-            <div class="tn-icon">🎯</div>
-            <div class="tn-name">Metasploitable</div>
-            <div class="tn-role">Cible d'entraînement</div>
-          </div>
-
-        </div><!-- /.topo-grid -->
-
-        <!-- Bandeau explicatif sur PingCastle -->
-        <div class="pingcastle-banner">
-          <span class="pc-icon">🏰</span>
-          <div>
-            <div class="pc-title">PingCastle — Audit Active Directory</div>
-            <div class="pc-desc">
-              Outil d'audit de sécurité AD installé et exécuté sur le contrôleur de domaine.
-              Génère un <strong>score de risque</strong> et identifie les mauvaises configurations,
-              comptes vulnérables, délégations Kerberos risquées et failles potentielles dans
-              l'infrastructure Active Directory.
-            </div>
-          </div>
+        <div class="hero-btns">
+          <a href="#projets" class="btn-primary">Voir mes projets →</a>
+          <!-- Le CV doit rester dans le même dossier que index.html -->
+          <a href="CV_Abakar_Adoum_Kelle.pdf" download class="btn-sec">Télécharger mon CV</a>
         </div>
+      </div>
 
-      </div><!-- /.lab-card -->
-    </div><!-- /.section-inner -->
-  </section><!-- /#lab -->
+      <aside class="hero-card" aria-label="Compétences clés">
+        <div class="fc-title">Compétences clés</div>
+
+        <div class="stat-row"><span class="sl">Maintenance IT</span><span class="sv" style="color:#93C5FD">90%</span></div>
+        <div class="skbar"><div class="skfill" style="background:linear-gradient(90deg,var(--c1),var(--c2));width:90%"></div></div>
+
+        <div class="stat-row"><span class="sl">Virtualisation</span><span class="sv" style="color:#BFDBFE">82%</span></div>
+        <div class="skbar"><div class="skfill" style="background:linear-gradient(90deg,var(--c4),var(--c5));width:82%"></div></div>
+
+        <div class="stat-row"><span class="sl">Active Directory</span><span class="sv" style="color:#5EEAD4">78%</span></div>
+        <div class="skbar"><div class="skfill" style="background:linear-gradient(90deg,var(--c3),var(--c1));width:78%"></div></div>
+
+        <div class="stat-row"><span class="sl">Réseaux & VLAN</span><span class="sv" style="color:#38BDF8">76%</span></div>
+        <div class="skbar"><div class="skfill" style="background:linear-gradient(90deg,var(--c2),var(--c4));width:76%"></div></div>
+      </aside>
+    </div>
+  </section>
 
 
   <!-- ============================================================
-       SECTION CERTIFICATIONS & FORMATIONS
-       6 cartes de certification avec icône, nom, organisme et
-       badge de statut (En cours / Obtenu).
-       ⚠️  À PERSONNALISER : mettre uniquement tes vraies certifs !
+       À PROPOS
   ============================================================ -->
-  <section id="certs" class="certs-section">
+  <section id="about" class="alt">
     <div class="section-inner">
-      <div class="s-label reveal">Parcours</div>
-      <div class="s-title reveal reveal-delay-1">Formations & Certifications</div>
-      <div class="certs-grid">
+      <div class="s-label reveal">Qui suis-je</div>
+      <h2 class="s-title reveal d1">À propos de moi</h2>
 
-        <!-- BTS SIO SISR -->
-        <div class="cert-card reveal reveal-delay-1">
-          <div class="cert-icon" style="background:rgba(108,59,255,.15)">🎓</div>
-          <div>
-            <div class="cert-name">BTS SIO — SISR</div>
-            <div class="cert-org">Option Infrastructures, Systèmes et Réseaux</div>
-            <span class="cert-status status-ongoing">En cours 2026–2027</span>
+      <div class="about-grid">
+        <div class="about-text reveal d2">
+          <p>
+            Je suis <strong>Abakar Adoum Kelle</strong>, étudiant en <strong>BTS SIO option SISR</strong>
+            (Solutions d'Infrastructure, Systèmes et Réseaux) à MyDigitalSchool Angers, après une
+            <strong>licence en informatique obtenue à l'Université de Douala</strong> en 2024.
+          </p>
+          <p>
+            Sur le terrain, j'ai été technicien de maintenance chez <strong>Info2R</strong>, et je rejoins en janvier 2027
+            le <strong>service infrastructure de MyDigitalSchool</strong> pour finaliser
+            un outil de déploiement d'infrastructure destiné aux élèves.
+          </p>
+          <p>
+            En parallèle, je construis pour mon épreuve E6 une <strong>infrastructure de PME complète sous Proxmox</strong>
+            (segmentation VLAN, pare-feu OPNsense, Active Directory, authentification 802.1X)
+            et je teste la sécurité de mes labs avec Kali Linux et <strong>PingCastle</strong>.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Admin systèmes & réseaux</span>
+            <span class="tag">Virtualisation</span>
+            <span class="tag">Sécurité AD</span>
+            <span class="tag">Linux / Windows Server</span>
+            <span class="tag">Support & maintenance</span>
+            <span class="tag">Gestion de projet</span>
+          </div>
+
+          <div class="langs">
+            <span><b>Français</b> — courant</span>
+            <span><b>Arabe</b> — bon niveau</span>
+            <span><b>Anglais</b> — notions</span>
           </div>
         </div>
 
-        <!-- CCNA -->
-        <div class="cert-card reveal reveal-delay-2">
-          <div class="cert-icon" style="background:rgba(0,212,170,.15)">🌐</div>
-          <div>
-            <div class="cert-name">Cisco CCNA</div>
-            <div class="cert-org">Networking Academy • Cisco</div>
-            <span class="cert-status status-ongoing">En cours</span>
+        <div class="stats-mini reveal d3">
+          <div class="sm" style="--g:linear-gradient(135deg,var(--c1),var(--c2))">
+            <div class="sm-val">2</div>
+            <div class="sm-label">Stages<br>Info2R & MDS</div>
+          </div>
+          <div class="sm" style="--g:linear-gradient(135deg,var(--c2),var(--c4))">
+            <div class="sm-val">4</div>
+            <div class="sm-label">VLAN dans<br>mon infra E6</div>
+          </div>
+          <div class="sm" style="--g:linear-gradient(135deg,var(--c3),var(--c1))">
+            <div class="sm-val">Bac+3</div>
+            <div class="sm-label">Licence<br>Informatique</div>
+          </div>
+          <div class="sm" style="--g:linear-gradient(135deg,var(--c4),var(--c5))">
+            <div class="sm-val">2027</div>
+            <div class="sm-label">Obtention<br>du BTS SIO</div>
           </div>
         </div>
-
-        <!-- SecNumacadémie ANSSI -->
-        <div class="cert-card reveal reveal-delay-3">
-          <div class="cert-icon" style="background:rgba(255,154,60,.15)">🛡️</div>
-          <div>
-            <div class="cert-name">SecNumacadémie</div>
-            <div class="cert-org">ANSSI • Cybersécurité</div>
-            <span class="cert-status status-done">En cours</span>
-          </div>
-        </div>
-
-        <!-- Linux Essentials LPI -->
-        <div class="cert-card reveal reveal-delay-1">
-          <div class="cert-icon" style="background:rgba(255,92,122,.15)">🐧</div>
-          <div>
-            <div class="cert-name">Linux Essentials</div>
-            <div class="cert-org">LPI — Linux Professional Institute</div>
-            <span class="cert-status status-ongoing">En cours</span>
-          </div>
-        </div>
-
-        <!-- PIX4 RGPD CNIL -->
-        <div class="cert-card reveal reveal-delay-2">
-          <div class="cert-icon" style="background:rgba(108,59,255,.15)">🔒</div>
-          <div>
-            <div class="cert-name">PIX4 — RGPD</div>
-            <div class="cert-org">CNIL • Protection des données</div>
-            <span class="cert-status status-done">Obtenu</span>
-          </div>
-        </div>
-
-        <!-- Azure Fundamentals AZ-900 -->
-        <div class="cert-card reveal reveal-delay-3">
-          <div class="cert-icon" style="background:rgba(0,212,170,.15)">☁️</div>
-          <div>
-            <div class="cert-name">Azure Fundamentals AZ-900</div>
-            <div class="cert-org">Microsoft Learn</div>
-            <span class="cert-status status-ongoing">En cours</span>
-          </div>
-        </div>
-
-      </div><!-- /.certs-grid -->
-    </div><!-- /.section-inner -->
-  </section><!-- /#certs -->
+      </div>
+    </div>
+  </section>
 
 
   <!-- ============================================================
-       SECTION CONTACT
-       Carte avec 3 liens : Email, LinkedIn, GitHub.
-       ⚠️  À PERSONNALISER : mettre tes vraies coordonnées !
+       COMPÉTENCES
   ============================================================ -->
-  <section id="contact" class="contact-section">
+  <section id="skills">
+    <div class="section-inner">
+      <div class="s-label reveal">Savoir-faire</div>
+      <h2 class="s-title reveal d1">Compétences techniques</h2>
+
+      <div class="skills-grid">
+
+        <div class="sk reveal d1" style="--g:linear-gradient(90deg,var(--c4),var(--c5))">
+          <div class="sk-head"><span class="sk-icon">⚙️</span><span class="sk-name">Virtualisation</span></div>
+          <div class="sk-desc">Hyperviseur Proxmox VE, machines virtuelles et conteneurs LXC, gestion des ressources.</div>
+          <div class="tags"><span class="tag">Proxmox VE</span><span class="tag">LXC</span><span class="tag">VirtualBox</span><span class="tag">VMware</span></div>
+          <div class="sk-bar"><div class="sk-prog" style="width:82%"></div></div>
+        </div>
+
+        <div class="sk reveal d2" style="--g:linear-gradient(90deg,var(--c2),var(--c4))">
+          <div class="sk-head"><span class="sk-icon">🌐</span><span class="sk-name">Réseaux & pare-feu</span></div>
+          <div class="sk-desc">Segmentation VLAN, plan d'adressage, routage inter-VLAN, règles de filtrage, VPN.</div>
+          <div class="tags"><span class="tag">VLAN</span><span class="tag">OPNsense</span><span class="tag">pfSense</span><span class="tag">TCP/IP</span></div>
+          <div class="sk-bar"><div class="sk-prog" style="width:76%"></div></div>
+        </div>
+
+        <div class="sk reveal d3" style="--g:linear-gradient(90deg,var(--c1),var(--c3))">
+          <div class="sk-head"><span class="sk-icon">🖥️</span><span class="sk-name">Active Directory</span></div>
+          <div class="sk-desc">Déploiement AD DS, DNS/DHCP, utilisateurs et groupes, GPO, approbations entre forêts.</div>
+          <div class="tags"><span class="tag">AD DS</span><span class="tag">GPO</span><span class="tag">DNS/DHCP</span><span class="tag">Approbations</span></div>
+          <div class="sk-bar"><div class="sk-prog" style="width:78%"></div></div>
+        </div>
+
+        <div class="sk reveal d1" style="--g:linear-gradient(90deg,var(--c3),var(--c1))">
+          <div class="sk-head"><span class="sk-icon">🛡️</span><span class="sk-name">Sécurité</span></div>
+          <div class="sk-desc">Contrôle d'accès réseau, audit de l'annuaire, tests d'intrusion en environnement de lab.</div>
+          <div class="tags"><span class="tag">802.1X</span><span class="tag">FreeRADIUS</span><span class="tag">PingCastle</span><span class="tag">Kali Linux</span></div>
+          <div class="sk-bar"><div class="sk-prog" style="width:70%"></div></div>
+        </div>
+
+        <div class="sk reveal d2" style="--g:linear-gradient(90deg,var(--c5),var(--c2))">
+          <div class="sk-head"><span class="sk-icon">💿</span><span class="sk-name">Systèmes</span></div>
+          <div class="sk-desc">Installation et configuration de serveurs et postes, partitionnement, post-installation.</div>
+          <div class="tags"><span class="tag">Windows Server 2022</span><span class="tag">Debian</span><span class="tag">Ubuntu</span><span class="tag">Windows 10/11</span></div>
+          <div class="sk-bar"><div class="sk-prog" style="width:85%"></div></div>
+        </div>
+
+        <div class="sk reveal d3" style="--g:linear-gradient(90deg,var(--c1),var(--c2))">
+          <div class="sk-head"><span class="sk-icon">🔧</span><span class="sk-name">Support & maintenance</span></div>
+          <div class="sk-desc">Diagnostic de pannes, remplacement de composants, gestion des incidents et du parc.</div>
+          <div class="tags"><span class="tag">Diagnostic</span><span class="tag">Hardware</span><span class="tag">GLPI</span><span class="tag">Trello</span></div>
+          <div class="sk-bar"><div class="sk-prog" style="width:90%"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PARCOURS — Expérience + Formation
+  ============================================================ -->
+  <section id="parcours" class="alt" style="--line:var(--c3)">
+    <div class="section-inner">
+      <div class="s-label reveal">Expérience & formation</div>
+      <h2 class="s-title reveal d1">Mon parcours</h2>
+
+      <div class="timeline-cols">
+
+        <!-- Expérience -->
+        <div class="reveal d2">
+          <div class="col-title">💼 Expérience professionnelle</div>
+          <div class="timeline">
+
+            <div class="tl-item" style="--dot:var(--c3)">
+              <div class="tl-card">
+                <div class="tl-date">À partir du 11 janvier 2027</div>
+                <div class="tl-head">
+                  <div>
+                    <div class="tl-title">Stagiaire infrastructure</div>
+                    <div class="tl-org">MyDigitalSchool Angers — service infra</div>
+                  </div>
+                  <span class="badge badge-ongoing">À venir</span>
+                </div>
+                <ul class="tl-list">
+                  <li><strong>Outil de déploiement d'infrastructure</strong> pour les élèves, à poursuivre et finaliser en binôme</li>
+                  <li>Travail encadré par l'intervenant infrastructure de l'école</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tl-item" style="--dot:var(--c1)">
+              <div class="tl-card">
+                <div class="tl-date">Février – avril 2026</div>
+                <div class="tl-head">
+                  <div>
+                    <div class="tl-title">Technicien de maintenance informatique</div>
+                    <div class="tl-org">Info2R, Angers — stage BTS SIO</div>
+                  </div>
+                  <span class="badge badge-done">Validé</span>
+                </div>
+                <ul class="tl-list">
+                  <li><strong>Diagnostic</strong> de pannes matérielles et logicielles, préconisations</li>
+                  <li><strong>Remplacement de composants</strong> : dalles, claviers, RAM, HDD/SSD</li>
+                  <li><strong>Pâte thermique</strong> CPU pour résoudre les surchauffes</li>
+                  <li><strong>Installation d'OS</strong> Windows et Linux, partitionnement, post-install</li>
+                  <li><strong>Récupération de sessions Windows</strong> bloquées (réinitialisation de mot de passe)</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Formation -->
+        <div class="reveal d3">
+          <div class="col-title">🎓 Formation</div>
+          <div class="timeline">
+
+            <div class="tl-item" style="--dot:var(--c3)">
+              <div class="tl-card">
+                <div class="tl-date">2025 – 2027</div>
+                <div class="tl-head">
+                  <div>
+                    <div class="tl-title">BTS SIO — option SISR</div>
+                    <div class="tl-org">MyDigitalSchool Angers</div>
+                  </div>
+                  <span class="badge badge-ongoing">2ᵉ année</span>
+                </div>
+                <p class="tl-desc">
+                  Réseaux, systèmes, cybersécurité, virtualisation. Rythme alterné
+                  <strong style="color:var(--text);font-weight:500">1 semaine école / 1 semaine entreprise</strong>.
+                  Examen et oral E6 en mai–juin 2027.
+                </p>
+              </div>
+            </div>
+
+            <div class="tl-item" style="--dot:var(--c1)">
+              <div class="tl-card">
+                <div class="tl-date">2024</div>
+                <div class="tl-head">
+                  <div>
+                    <div class="tl-title">Licence en Informatique</div>
+                    <div class="tl-org">Université de Douala</div>
+                  </div>
+                  <span class="badge badge-done">Obtenue</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROJETS
+  ============================================================ -->
+  <section id="projets">
+    <div class="section-inner">
+      <div class="s-label reveal">Réalisations</div>
+      <h2 class="s-title reveal d1">Projets</h2>
+
+      <!-- Projet phare : infrastructure E6 -->
+      <article class="project-main card-top reveal d2">
+        <div class="pj-head">
+          <div>
+            <div class="pj-kicker">Projet professionnel — épreuve E6</div>
+            <h3 class="pj-title">Infrastructure de la PME NovaTech Solutions</h3>
+          </div>
+          <span class="badge badge-ongoing">En cours de réalisation</span>
+        </div>
+
+        <p class="pj-desc">
+          Infrastructure entièrement virtualisée pour une PME fictive de conseil numérique
+          (<strong>20 salariés, 1 site à Angers</strong>). Hébergée sur un serveur
+          <strong>Proxmox VE</strong> personnel (32 Go RAM, 2 To SSD), avec un switch manageable
+          pour la couche physique.
+        </p>
+
+        <div class="sub-label">Segmentation réseau — OPNsense</div>
+        <div class="vlans">
+          <div class="vlan" style="--v:var(--c1)"><div class="vlan-id">VLAN 10 · ADMIN</div><div class="vlan-net">192.168.10.0/24</div></div>
+          <div class="vlan" style="--v:var(--c3)"><div class="vlan-id">VLAN 20 · UTILISATEURS</div><div class="vlan-net">192.168.20.0/24</div></div>
+          <div class="vlan" style="--v:var(--c4)"><div class="vlan-id">VLAN 30 · SERVEURS</div><div class="vlan-net">192.168.30.0/24</div></div>
+          <div class="vlan" style="--v:var(--c2)"><div class="vlan-id">VLAN 99 · INVITÉS</div><div class="vlan-net">192.168.99.0/24</div></div>
+        </div>
+
+        <div class="sub-label">Machines virtuelles & conteneurs</div>
+        <div class="topo-grid">
+          <div class="topo-node" style="--h:rgba(29,78,216,.45)"><div class="tn-icon">🗄️</div><div class="tn-name">Proxmox VE</div><div class="tn-role">Hyperviseur</div></div>
+          <div class="topo-node" style="--h:rgba(14,165,233,.45)"><div class="tn-icon">🔥</div><div class="tn-name">OPNsense</div><div class="tn-role">Pare-feu / routage inter-VLAN</div></div>
+          <div class="topo-node" style="--h:rgba(96,165,250,.45)"><div class="tn-icon">🖥️</div><div class="tn-name">DC-01</div><div class="tn-role">Windows Server 2022 · AD DS</div></div>
+          <div class="topo-node" style="--h:rgba(8,145,178,.45)"><div class="tn-icon">🔐</div><div class="tn-name">RADIUS</div><div class="tn-role">FreeRADIUS · Debian 12</div></div>
+          <div class="topo-node" style="--h:rgba(30,58,138,.45)"><div class="tn-icon">📜</div><div class="tn-name">LOG</div><div class="tn-role">Journalisation · Debian 12</div></div>
+          <div class="topo-node" style="--h:rgba(29,78,216,.45)"><div class="tn-icon">🌍</div><div class="tn-name">WEB</div><div class="tn-role">Serveur web · Debian 12</div></div>
+        </div>
+
+        <div class="sub-label">Réalisations professionnelles E6</div>
+        <div class="e6-grid">
+          <div class="e6-item">
+            <span class="e6-num">01</span>
+            <div class="e6-text"><strong>Infrastructure virtualisée</strong>Mise en place de Proxmox, des VM et conteneurs LXC, de l'Active Directory et des services.</div>
+          </div>
+          <div class="e6-item">
+            <span class="e6-num">02</span>
+            <div class="e6-text"><strong>Sécurisation du réseau</strong>VLAN, filtrage OPNsense et contrôle d'accès 802.1X / WPA3-Enterprise via FreeRADIUS.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Autres projets -->
+      <div class="projects-grid">
+
+        <article class="pj-card reveal d1" style="--kc:var(--c3)">
+          <div class="pj-icon">🔗</div>
+          <div class="pj-kicker">TP Active Directory</div>
+          <h3 class="pj-title">Approbation entre deux forêts</h3>
+          <p class="pj-desc">
+            Deux forêts <strong>domaineA.local</strong> et <strong>domaineB.local</strong> sur des réseaux
+            séparés reliés par pfSense. Approbation externe unidirectionnelle avec
+            authentification sélective, testée par l'accès d'un utilisateur du domaine B
+            à un partage du domaine A.
+          </p>
+          <div class="tags"><span class="tag">AD DS</span><span class="tag">DNS</span><span class="tag">pfSense</span><span class="tag">Partages NTFS</span></div>
+        </article>
+
+        <article class="pj-card reveal d2" style="--kc:var(--c2)">
+          <div class="pj-icon">🐉</div>
+          <div class="pj-kicker">Lab personnel</div>
+          <h3 class="pj-title">Lab sécurité offensive & défensive</h3>
+          <p class="pj-desc">
+            SI d'entreprise simulé : pfSense, contrôleur de domaine audité avec
+            <strong>PingCastle</strong> (score de risque, comptes vulnérables, délégations Kerberos),
+            poste client joint au domaine, GLPI + MariaDB, Kali Linux face à Metasploitable.
+          </p>
+          <div class="tags"><span class="tag">PingCastle</span><span class="tag">Kali</span><span class="tag">Metasploitable</span><span class="tag">GLPI</span></div>
+        </article>
+
+        <article class="pj-card reveal d3" style="--kc:var(--c5)">
+          <div class="pj-icon">📋</div>
+          <div class="pj-kicker">Projet de groupe — chef de projet</div>
+          <h3 class="pj-title">Vertigo Sport</h3>
+          <p class="pj-desc">
+            Projet client mené en équipe de trois (MOA, responsable technique et moi en
+            <strong>chef de projet</strong>) : planification, répartition et suivi des tâches
+            sur Trello. Rendu en décembre 2026, soutenance en janvier 2027.
+          </p>
+          <div class="tags"><span class="tag">Gestion de projet</span><span class="tag">Trello</span><span class="tag">Travail d'équipe</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CERTIFICATIONS
+       ⚠️ N'indique que des certifications réelles et à jour.
+  ============================================================ -->
+  <section id="certs" class="alt" style="--line:var(--c2)">
+    <div class="section-inner">
+      <div class="s-label reveal">Apprentissage continu</div>
+      <h2 class="s-title reveal d1">Certifications</h2>
+
+      <div class="certs-grid">
+        <div class="cert-card reveal d1">
+          <div class="cert-icon" style="background:rgba(29,78,216,.15)">🔒</div>
+          <div><div class="cert-name">PIX — RGPD</div><div class="cert-org">CNIL • Protection des données</div><span class="badge badge-done">Obtenu</span></div>
+        </div>
+        <div class="cert-card reveal d2">
+          <div class="cert-icon" style="background:rgba(8,145,178,.15)">🌐</div>
+          <div><div class="cert-name">Cisco CCNA</div><div class="cert-org">Cisco Networking Academy</div><span class="badge badge-ongoing">En cours</span></div>
+        </div>
+        <div class="cert-card reveal d3">
+          <div class="cert-icon" style="background:rgba(96,165,250,.15)">🛡️</div>
+          <div><div class="cert-name">SecNumacadémie</div><div class="cert-org">ANSSI • Cybersécurité</div><span class="badge badge-ongoing">En cours</span></div>
+        </div>
+        <div class="cert-card reveal d1">
+          <div class="cert-icon" style="background:rgba(14,165,233,.15)">🐧</div>
+          <div><div class="cert-name">Linux Essentials</div><div class="cert-org">LPI — Linux Professional Institute</div><span class="badge badge-ongoing">En cours</span></div>
+        </div>
+        <div class="cert-card reveal d2">
+          <div class="cert-icon" style="background:rgba(8,145,178,.15)">☁️</div>
+          <div><div class="cert-name">Azure Fundamentals AZ-900</div><div class="cert-org">Microsoft Learn</div><span class="badge badge-ongoing">En cours</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+       ⚠️ Remplace l'e-mail, LinkedIn et GitHub par tes vraies infos.
+  ============================================================ -->
+  <section id="contact">
     <div class="section-inner">
       <div class="s-label reveal">Me contacter</div>
-      <div class="s-title reveal reveal-delay-1">Restons en contact</div>
+      <h2 class="s-title reveal d1">Travaillons ensemble</h2>
 
-      <div class="contact-wrap reveal reveal-delay-2">
-        <div class="ct-title">Travaillons ensemble</div>
-        <div class="ct-sub">
-          Disponible pour une alternance, un stage ou toute opportunité dans le domaine
-          des réseaux et de la cybersécurité. N'hésitez pas à me contacter !
+      <div class="contact-grid">
+        <div class="contact-wrap card-top reveal d2">
+          <div class="ct-title">Je cherche une alternance</div>
+          <div class="ct-sub">
+            Pour terminer mon BTS SIO SISR en entreprise, idéalement avec la perspective de
+            continuer après le diplôme. N'hésitez pas à me contacter !
+          </div>
+
+          <div class="contact-links">
+            <a class="cl" href="mailto:kellebokorimi21@gmail.com">
+              <div class="cl-icon" style="background:rgba(29,78,216,.15);color:#93C5FD">@</div>
+              <span class="cl-text">kellebokorimi21@gmail.com</span>
+              <span class="cl-arrow">→</span>
+            </a>
+            <a class="cl" href="CV_Abakar_Adoum_Kelle.pdf" download>
+              <div class="cl-icon" style="background:rgba(52,211,153,.12);color:var(--ok);font-size:.7rem">CV</div>
+              <span class="cl-text">Télécharger mon CV (PDF)</span>
+              <span class="cl-arrow">↓</span>
+            </a>
+            <a class="cl" href="https://linkedin.com/in/TON-PROFIL" target="_blank" rel="noopener">
+              <div class="cl-icon" style="background:rgba(8,145,178,.15);color:#5EEAD4;font-size:.7rem">in</div>
+              <span class="cl-text">LinkedIn — Abakar Adoum Kelle</span>
+              <span class="cl-arrow">→</span>
+            </a>
+            <a class="cl" href="https://github.com/abakar-kelle" target="_blank" rel="noopener">
+              <div class="cl-icon" style="background:rgba(255,255,255,.07);color:#9AAAC4;font-size:.7rem">gh</div>
+              <span class="cl-text">GitHub — abakar-kelle</span>
+              <span class="cl-arrow">→</span>
+            </a>
+          </div>
         </div>
 
-        <div class="contact-links">
-
-          <!-- Lien email — remplacer l'adresse par la tienne -->
-          <a class="cl" href="mailto:kellebokorimi21@email.com">
-            <div class="cl-icon" style="background:rgba(108,59,255,.15);color:#A98BFF">@</div>
-            <span class="cl-text">kellebokorimi21@email.com</span>
-            <span class="cl-arrow">→</span>
-          </a>
-
-          <!-- Lien LinkedIn — remplacer l'URL par ton profil -->
-          <a class="cl" href="https://linkedin.com/in/TON-PROFIL" target="_blank" rel="noopener">
-            <div class="cl-icon" style="background:rgba(0,212,170,.15);color:#00D4AA;font-size:.7rem">in</div>
-            <span class="cl-text">LinkedIn — ABAKAR ADOUM KELLE</span>
-            <span class="cl-arrow">→</span>
-          </a>
-
-          <!-- Lien GitHub — remplacer par ton username -->
-          <a class="cl" href="https://github.com/TON-USERNAME" target="_blank" rel="noopener">
-            <div class="cl-icon" style="background:rgba(255,255,255,.07);color:#7A779A;font-size:.7rem">gh</div>
-            <span class="cl-text">GitHub — ton-username</span>
-            <span class="cl-arrow">→</span>
-          </a>
-
-        </div><!-- /.contact-links -->
-      </div><!-- /.contact-wrap -->
-    </div><!-- /.section-inner -->
-  </section><!-- /#contact -->
+        <ul class="dispo-list reveal d3">
+          <li><span class="di">📅</span><div><b>Disponible immédiatement</b><span>Alternance pour la fin du BTS (2026–2027)</span></div></li>
+          <li><span class="di">🔁</span><div><b>Rythme 1 semaine / 1 semaine</b><span>École / entreprise</span></div></li>
+          <li><span class="di">📍</span><div><b>Basé à Angers</b><span>Maine-et-Loire (49) · Permis B</span></div></li>
+          <li><span class="di">🎯</span><div><b>Postes visés</b><span>Technicien systèmes & réseaux, support, administration</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
 
-  <!-- Pied de page -->
   <footer>
-    <p>© 2027 <span>ABAKAR ADOUM KELLE</span> — BTS SIO option SISR · Portfolio technique</p>
+    <p>© <span id="year">2026</span> <span>ABAKAR ADOUM KELLE</span> — BTS SIO option SISR · Portfolio technique</p>
   </footer>
 
 
   <!-- ============================================================
        JAVASCRIPT
-       Regroupé en fin de body pour ne pas bloquer le rendu HTML.
-       Divisé en 5 blocs fonctionnels :
-       1. Curseur personnalisé (point + anneau avec inertie)
-       2. Particules flottantes (générées dynamiquement)
-       3. Navigation sticky (classe .scrolled au scroll)
-       4. Animations au scroll (IntersectionObserver)
-       5. Effet typewriter sur le nom
   ============================================================ -->
   <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ----------------------------------------------------------
-       1. CURSEUR PERSONNALISÉ
-       - Le point #cursor suit la souris immédiatement (style direct)
-       - L'anneau #cursor-ring suit avec une inertie (lerp 15%)
-       - Au survol d'éléments interactifs, le curseur grossit et
-         change de couleur (rose au lieu de violet)
-    ---------------------------------------------------------- */
-    const cursor = document.getElementById('cursor');
-    const ring   = document.getElementById('cursor-ring');
+    /* 1. Curseur personnalisé — seulement avec une souris */
+    if (window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
+      document.documentElement.classList.add('custom-cursor');
+      const cursor = document.getElementById('cursor');
+      const ring   = document.getElementById('cursor-ring');
+      let mx = 0, my = 0, rx = 0, ry = 0;
 
-    // Coordonnées cibles (souris) et actuelles (anneau)
-    let mx = 0, my = 0; // position souris
-    let rx = 0, ry = 0; // position actuelle de l'anneau
-
-    // Mise à jour immédiate du point central à chaque mouvement
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX;
-      my = e.clientY;
-      cursor.style.left = mx + 'px';
-      cursor.style.top  = my + 'px';
-    });
-
-    // Boucle d'animation : l'anneau converge vers la souris (lerp = 15%)
-    function animateRing() {
-      rx += (mx - rx) * 0.15; // interpolation linéaire vers mx
-      ry += (my - ry) * 0.15;
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(animateRing); // relance à chaque frame (~60fps)
-    }
-    animateRing();
-
-    // Agrandissement du curseur au survol des éléments cliquables
-    document.querySelectorAll('a, button, .sk, .topo-node, .mission-item, .cert-card, .sm').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.style.width       = '20px';
-        cursor.style.height      = '20px';
-        cursor.style.background  = 'var(--c2)';   // rose
-        ring.style.width         = '50px';
-        ring.style.height        = '50px';
-        ring.style.borderColor   = 'rgba(255,92,122,0.5)';
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        cursor.style.left = mx + 'px';
+        cursor.style.top  = my + 'px';
       });
-      el.addEventListener('mouseleave', () => {
-        cursor.style.width       = '12px';
-        cursor.style.height      = '12px';
-        cursor.style.background  = 'var(--c1)';   // violet
-        ring.style.width         = '36px';
-        ring.style.height        = '36px';
-        ring.style.borderColor   = 'rgba(108,59,255,0.5)';
+      (function animateRing() {
+        rx += (mx - rx) * 0.15;
+        ry += (my - ry) * 0.15;
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(animateRing);
+      })();
+
+      document.querySelectorAll('a, button, .sk, .topo-node, .tl-card, .cert-card, .sm, .pj-card').forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
       });
-    });
-
-
-    /* ----------------------------------------------------------
-       2. PARTICULES FLOTTANTES
-       Crée 20 petits points colorés dans #particles.
-       Chaque particule a une position, taille, couleur et durée
-       d'animation aléatoires → effet unique à chaque chargement.
-    ---------------------------------------------------------- */
-    const pContainer = document.getElementById('particles');
-    const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
-
-    for (let i = 0; i < 20; i++) {
-      const p = document.createElement('div');
-      p.className = 'particle';
-      p.style.cssText = `
-        left:               ${Math.random() * 100}%;       /* position X aléatoire */
-        bottom:             -10px;                          /* démarre sous le hero */
-        background:         ${colors[Math.floor(Math.random() * colors.length)]};
-        animation-duration: ${6 + Math.random() * 10}s;   /* vitesse aléatoire */
-        animation-delay:    ${Math.random() * 8}s;         /* décalage aléatoire */
-        width:              ${1 + Math.random() * 2}px;    /* taille aléatoire */
-        height:             ${1 + Math.random() * 2}px;
-      `;
-      pContainer.appendChild(p);
     }
 
+    /* 2. Particules flottantes */
+    if (!reduceMotion) {
+      const pContainer = document.getElementById('particles');
+      const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        const size = 1 + Math.random() * 2;
+        p.className = 'particle';
+        p.style.cssText = `left:${Math.random() * 100}%;bottom:-10px;` +
+          `background:${colors[Math.floor(Math.random() * colors.length)]};` +
+          `animation-duration:${6 + Math.random() * 10}s;animation-delay:${Math.random() * 8}s;` +
+          `width:${size}px;height:${size}px;`;
+        pContainer.appendChild(p);
+      }
+    }
 
-    /* ----------------------------------------------------------
-       3. NAVIGATION STICKY
-       Ajoute la classe .scrolled sur <nav> dès que l'utilisateur
-       défile de plus de 60px. Le CSS réduit alors le padding.
-    ---------------------------------------------------------- */
+    /* 3. Navigation : réduction au scroll + menu mobile + lien actif */
     const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      // toggle : ajoute si true, retire si false
-      nav.classList.toggle('scrolled', window.scrollY > 60);
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+      navToggle.textContent = open ? '✕' : '☰';
     });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', false);
+      navToggle.textContent = '☰';
+    }));
 
-
-    /* ----------------------------------------------------------
-       4. ANIMATIONS AU SCROLL — IntersectionObserver
-       Observe tous les éléments .reveal.
-       Quand un élément entre dans le viewport (seuil 15%) :
-       - Il reçoit .visible → déclenchement de l'animation CSS
-       - Ses barres de compétences (.sk-prog, .skfill) reçoivent
-         .animated → elles se remplissent progressivement
-       - L'observer se désabonne (unobserve) pour éviter les
-         recalculs inutiles.
-    ---------------------------------------------------------- */
-    const observer = new IntersectionObserver((entries) => {
+    const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible'); // déclenche fadeInUp CSS
-
-          // Anime les barres de compétences à l'intérieur de l'élément
-          entry.target.querySelectorAll('.sk-prog, .skfill').forEach(bar => {
-            bar.classList.add('animated');
-          });
-
-          observer.unobserve(entry.target); // ne ré-observe pas
+          navLinks.querySelectorAll('a').forEach(a =>
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
         }
       });
-    }, { threshold: 0.15 }); // se déclenche quand 15% de l'élément est visible
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => sectionObserver.observe(s));
 
-    // Attache l'observer à tous les éléments à révéler
+    /* 4. Révélation au scroll + barres de compétences */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.sk-prog, .skfill').forEach(bar => bar.classList.add('animated'));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-
-    /* ----------------------------------------------------------
-       5. BARRES DE LA HERO-CARD AU CHARGEMENT
-       Les barres de la carte flottante hero ne sont pas gérées
-       par l'observer (elles sont toujours visibles au chargement).
-       On déclenche l'animation après 800ms (après les entrées CSS).
-    ---------------------------------------------------------- */
+    /* 5. Barres de la carte du hero au chargement */
     setTimeout(() => {
       document.querySelectorAll('.hero-card .skfill').forEach(b => b.classList.add('animated'));
     }, 800);
 
+    /* 6. Effet machine à écrire sur le nom
+       Le nom reste écrit dans le HTML (lisible par Google et sans JS). */
+    if (!reduceMotion) {
+      const line2 = document.querySelector('.line2');
+      const fullText = line2.dataset.text;
+      line2.textContent = '';
+      let i = 0;
+      setTimeout(() => {
+        const t = setInterval(() => {
+          line2.textContent += fullText[i++];
+          if (i >= fullText.length) clearInterval(t);
+        }, 80);
+      }, 600);
+    }
 
-    /* ----------------------------------------------------------
-       6. EFFET TYPEWRITER SUR LE NOM
-       "ADOUM KELLÉ" est vidé au démarrage puis les lettres
-       s'ajoutent une par une toutes les 80ms.
-       Démarre après 600ms (laisse le temps à fadeInUp de se lancer).
-    ---------------------------------------------------------- */
-    const line2    = document.querySelector('.line2');
-    const fullText = 'ADOUM KELLE';
-    line2.textContent = ''; // vide le texte initial
-
-    let charIndex = 0;
-    setTimeout(() => {
-      const typeInterval = setInterval(() => {
-        line2.textContent += fullText[charIndex]; // ajoute la prochaine lettre
-        charIndex++;
-        if (charIndex >= fullText.length) {
-          clearInterval(typeInterval); // arrête quand tout est affiché
-        }
-      }, 80); // 80ms entre chaque lettre
-    }, 600); // délai initial avant de commencer
-
+    /* 7. Année du footer automatique */
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
 </body>
